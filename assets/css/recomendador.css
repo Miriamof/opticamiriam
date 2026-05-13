@@ -1,11 +1,4 @@
-/* ═══════════════════════════════════════════════════
-   ÓpticaMiriam — recomendador.css
-   Estilos del recomendador facial con Vue
-═══════════════════════════════════════════════════ */
-
-
-/* ── CABECERA ─────────────────────────────────────────
-──────────────────────────────────────────────────── */
+/* Estilos del recomendador facial con Vue */
 .rec-header {
     text-align: center;
     padding: 120px 40px 60px;
@@ -33,9 +26,6 @@
     line-height: 1.7;
 }
 
-
-/* ── CONTENEDOR GENERAL DE PASOS ─────────────────────
-──────────────────────────────────────────────────── */
 .rec-paso {
     max-width: 720px;
     margin: 0 auto;
@@ -47,9 +37,6 @@
     text-align: center;
 }
 
-
-/* ── PASO 1: PANTALLA DE INICIO ──────────────────────
-──────────────────────────────────────────────────── */
 .rec-pasos-lista {
     display: flex;
     flex-direction: column;
@@ -94,12 +81,11 @@
     color: var(--gris);
 }
 
-/* Línea vertical entre pasos */
 .paso-conector {
     width: 2px;
     height: 24px;
     background: var(--gris-claro);
-    margin-left: 21px; /* Centrado bajo el círculo */
+    margin-left: 21px; 
 }
 
 .btn-iniciar {
@@ -128,9 +114,6 @@
     line-height: 1.6;
 }
 
-
-/* ── PASO 2: CÁMARA ──────────────────────────────────
-──────────────────────────────────────────────────── */
 .camara-contenedor {
     position: relative;
     border-radius: 20px;
@@ -143,22 +126,20 @@
 .camara-video {
     width: 100%;
     display: block;
-    transform: scaleX(-1); /* Espejo: más natural para el usuario */
+    transform: scaleX(-1); 
     background: var(--negro);
     min-height: 320px;
 }
 
-/* Canvas superpuesto sobre el vídeo para los puntos */
 .camara-canvas {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    transform: scaleX(-1); /* También en espejo */
+    transform: scaleX(-1);
 }
 
-/* Marco guía con esquinas */
 .camara-marco {
     position: absolute;
     top: 50%;
@@ -166,7 +147,7 @@
     transform: translate(-50%, -50%);
     width: 220px;
     height: 280px;
-    pointer-events: none; /* No interfiere con el vídeo */
+    pointer-events: none; 
 }
 
 .marco-esquina {
@@ -183,7 +164,7 @@
 .marco-esquina.bl { bottom: 0; left: 0;  border-width: 0 0 3px 3px; }
 .marco-esquina.br { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
 
-/* Indicador de estado en la parte inferior del vídeo */
+
 .camara-estado {
     position: absolute;
     bottom: 0;
@@ -200,7 +181,6 @@
 .estado-ok       { background: rgba(39, 174, 96, 0.85); color: white; }
 .estado-error    { background: rgba(231, 76, 60, 0.85); color: white; }
 
-/* Consejos debajo de la cámara */
 .camara-consejos {
     display: flex;
     gap: 12px;
@@ -218,7 +198,6 @@
     transition: all 0.3s;
 }
 
-/* Consejo activo (cara detectada) */
 .consejo.activo {
     background: #d1fae5;
     border-color: #6ee7b7;
@@ -232,7 +211,6 @@
     justify-content: center;
 }
 
-/* Botón de analizar: gris cuando está desactivado, dorado cuando está activo */
 .btn-analizar {
     background: var(--gris-claro);
     color: var(--gris);
@@ -246,7 +224,6 @@
     transition: all 0.3s;
 }
 
-/* Se activa cuando hay cara detectada */
 .btn-analizar.activo {
     background: var(--negro);
     color: var(--blanco);
@@ -277,9 +254,6 @@
     color: var(--negro);
 }
 
-
-/* ── PASO 3: CARGANDO ────────────────────────────────
-──────────────────────────────────────────────────── */
 .cargando-paso {
     padding: 80px 40px;
 }
@@ -291,7 +265,6 @@
     margin-bottom: 8px;
 }
 
-/* Círculo giratorio */
 .cargando-circulo {
     width: 100px;
     height: 100px;
@@ -305,7 +278,6 @@
     to { transform: rotate(360deg); }
 }
 
-/* Emoji en el centro del círculo */
 .cargando-cara {
     position: absolute;
     top: 50%;
@@ -330,7 +302,6 @@
     color: var(--gris);
 }
 
-/* Barra de progreso */
 .cargando-barra {
     width: 100%;
     max-width: 320px;
@@ -353,9 +324,6 @@
     color: var(--dorado);
 }
 
-
-/* ── PASO 4: RESULTADOS ──────────────────────────────
-──────────────────────────────────────────────────── */
 .rec-resultados {
     max-width: 1100px;
     margin: 0 auto;
@@ -365,7 +333,6 @@
     gap: 60px;
 }
 
-/* Sección de la forma detectada */
 .resultado-forma {
     background: var(--negro);
     color: var(--blanco);
@@ -415,7 +382,6 @@
     line-height: 1.6;
 }
 
-/* Lista de características */
 .forma-caracteristicas {
     display: flex;
     flex-direction: column;
@@ -437,7 +403,6 @@
     flex-shrink: 0;
 }
 
-/* Sección de gafas recomendadas */
 .resultado-gafas-cabecera {
     margin-bottom: 32px;
 }
@@ -453,7 +418,6 @@
     color: var(--gris);
 }
 
-/* Grid de 4 gafas recomendadas */
 .gafas-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -468,7 +432,6 @@
     animation: subirTarjeta 0.5s ease both;
 }
 
-/* Animación escalonada para las tarjetas */
 .gafa-card:nth-child(1) { animation-delay: 0.1s; }
 .gafa-card:nth-child(2) { animation-delay: 0.2s; }
 .gafa-card:nth-child(3) { animation-delay: 0.3s; }
@@ -494,7 +457,6 @@
     position: relative;
 }
 
-/* Badge de compatibilidad */
 .gafa-match {
     position: absolute;
     bottom: 8px;
@@ -529,7 +491,6 @@
     color: var(--negro);
 }
 
-/* Botones finales */
 .resultado-acciones {
     display: flex;
     gap: 16px;
@@ -538,23 +499,16 @@
     flex-wrap: wrap;
 }
 
-
-/* ── RESPONSIVE ──────────────────────────────────────
-──────────────────────────────────────────────────── */
+/*RESPONSIVE*/
 @media (max-width: 768px) {
     .rec-header    { padding: 100px 24px 40px; }
     .rec-paso      { padding: 40px 20px; }
     .rec-resultados { padding: 40px 20px; }
-
-    /* Resultado: una columna */
     .resultado-forma {
         grid-template-columns: 1fr;
         padding: 32px 24px;
     }
-
-    /* Gafas: 2 columnas en móvil */
     .gafas-grid { grid-template-columns: repeat(2, 1fr); }
-
     .forma-badge { flex-direction: column; text-align: center; }
     .forma-emoji { font-size: 56px; }
     .forma-nombre { font-size: 32px; }

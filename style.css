@@ -1,17 +1,7 @@
-/* ═══════════════════════════════════════════════════
-   ÓpticaMiriam — style.css
-   Archivo de estilos principal
-   Organizado por secciones para que sea fácil de editar
-═══════════════════════════════════════════════════ */
+/*Estilos principales*/
 
-
-/* ── 1. VARIABLES GLOBALES ───────────────────────────
-   Aquí defines los colores y fuentes de toda la web.
-   Si quieres cambiar el color dorado, solo lo cambias aquí
-   y se actualiza en toda la página automáticamente.
-──────────────────────────────────────────────────── */
+/* Variables de colores y fuentes */
 :root {
-    /* Colores principales */
     --negro:      #0e0e0e;
     --blanco:     #fafaf7;
     --crema:      #f2ede6;
@@ -19,103 +9,78 @@
     --dorado-osc: #a07840;
     --gris:       #6b6b6b;
     --gris-claro: #e8e4dc;
-
-    /* Tipografías */
-    --fuente-tit: 'Playfair Display', serif;  /* Para títulos elegantes */
-    --fuente-cpo: 'DM Sans', sans-serif;      /* Para texto normal */
-
-    /* Otros */
-    --radio:   12px;                                  /* Bordes redondeados */
-    --sombra:  0 4px 24px rgba(0, 0, 0, 0.08);       /* Sombra suave */
+    --fuente-tit: 'Playfair Display', serif;
+    --fuente-cpo: 'DM Sans', sans-serif;
+    --radio:   12px;
+    --sombra:  0 4px 24px rgba(0, 0, 0, 0.08);
 }
 
-
-/* ── 2. RESET BÁSICO ─────────────────────────────────
-   Eliminamos los márgenes y paddings que los navegadores
-   ponen por defecto, para partir de cero.
-──────────────────────────────────────────────────── */
+/* Reset */
 *, *::before, *::after {
-    box-sizing: border-box;  /* El padding no aumenta el tamaño del elemento */
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth; /* Scroll suave al hacer clic en anclas (#) */
-}
+html { scroll-behavior: smooth; }
 
 body {
     font-family: var(--fuente-cpo);
     background: var(--blanco);
     color: var(--negro);
-    overflow-x: hidden; /* Evita scroll horizontal */
+    overflow-x: hidden;
 }
 
 a {
-    text-decoration: none; /* Quitamos el subrayado de los enlaces */
-    color: inherit;        /* El enlace hereda el color del padre */
+    text-decoration: none;
+    color: inherit;
 }
 
 img {
-    max-width: 100%;  /* Las imágenes nunca se salen de su contenedor */
+    max-width: 100%;
     display: block;
 }
 
-
-/* ── 3. NAVBAR ───────────────────────────────────────
-   Barra de navegación fija en la parte superior.
-   Usamos position: fixed para que siempre se vea.
-──────────────────────────────────────────────────── */
+/* Navbar */
 .navbar {
-    position: fixed;     /* Se queda fija al hacer scroll */
+    position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    z-index: 100;        /* Por encima de todo lo demás */
-
+    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 0 60px;
     height: 72px;
-
-    background: rgba(250, 250, 247, 0.92); /* Semitransparente */
-    backdrop-filter: blur(12px);           /* Efecto cristal */
+    background: rgba(250, 250, 247, 0.92);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--gris-claro);
-
-    transition: box-shadow 0.3s; /* Para la sombra al hacer scroll (JS) */
+    transition: box-shadow 0.3s;
 }
 
 .navbar-logo {
     font-family: var(--fuente-tit);
     font-size: 22px;
-    letter-spacing: 0.5px;
     color: var(--negro);
 }
 
-/* La palabra "Miriam" en dorado */
-.navbar-logo span {
-    color: var(--dorado);
-}
+.navbar-logo span { color: var(--dorado); }
 
 .navbar-links {
     display: flex;
     gap: 36px;
-    list-style: none; /* Quitamos los puntos de la lista */
+    list-style: none;
 }
 
 .navbar-links a {
     font-size: 14px;
     font-weight: 500;
     color: var(--gris);
-    letter-spacing: 0.3px;
-    transition: color 0.2s; /* Animación suave al pasar el ratón */
+    transition: color 0.2s;
 }
 
-.navbar-links a:hover {
-    color: var(--negro);
-}
+.navbar-links a:hover { color: var(--negro); }
 
 .navbar-acciones {
     display: flex;
@@ -130,15 +95,13 @@ img {
     transition: color 0.2s;
 }
 
-.btn-nav-login:hover {
-    color: var(--negro);
-}
+.btn-nav-login:hover { color: var(--negro); }
 
 .btn-nav-carrito {
     background: var(--negro);
     color: var(--blanco);
     padding: 10px 20px;
-    border-radius: 30px;   /* Muy redondeado — forma de píldora */
+    border-radius: 30px;
     font-size: 14px;
     font-weight: 500;
     transition: background 0.2s, transform 0.2s;
@@ -146,22 +109,17 @@ img {
 
 .btn-nav-carrito:hover {
     background: var(--dorado);
-    transform: translateY(-1px); /* Sube 1px al pasar el ratón */
+    transform: translateY(-1px);
 }
 
-
-/* ── 4. HERO ─────────────────────────────────────────
-   La sección principal que ocupa toda la pantalla.
-   Dividida en dos columnas con CSS Grid.
-──────────────────────────────────────────────────── */
+/* Hero */
 .hero {
-    min-height: 100vh;           /* Ocupa al menos toda la pantalla */
+    min-height: 100vh;
     display: grid;
-    grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
-    padding-top: 72px;              /* Espacio para la navbar fija */
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
 }
 
-/* ── Columna izquierda: texto ── */
 .hero-texto {
     display: flex;
     flex-direction: column;
@@ -181,12 +139,11 @@ img {
 
 .hero-titulo {
     font-family: var(--fuente-tit);
-    font-size: clamp(42px, 5vw, 68px); /* Se adapta al tamaño de pantalla */
+    font-size: clamp(42px, 5vw, 68px);
     line-height: 1.1;
     margin-bottom: 24px;
 }
 
-/* La palabra "estilo" en cursiva y dorado */
 .hero-titulo em {
     font-style: italic;
     color: var(--dorado);
@@ -206,7 +163,6 @@ img {
     align-items: center;
 }
 
-/* Botón negro principal */
 .btn-primario {
     background: var(--negro);
     color: var(--blanco);
@@ -224,7 +180,6 @@ img {
     box-shadow: 0 8px 24px rgba(201, 169, 110, 0.35);
 }
 
-/* Botón de texto con flecha */
 .btn-secundario {
     font-size: 15px;
     font-weight: 500;
@@ -235,15 +190,9 @@ img {
     transition: gap 0.2s;
 }
 
-.btn-secundario::after {
-    content: '→'; /* Flecha que aparece después del texto */
-}
+.btn-secundario::after { content: '→'; }
+.btn-secundario:hover  { gap: 14px; }
 
-.btn-secundario:hover {
-    gap: 14px; /* La flecha se aleja al pasar el ratón */
-}
-
-/* Estadísticas debajo de los botones */
 .hero-stats {
     display: flex;
     gap: 40px;
@@ -264,7 +213,6 @@ img {
     margin-top: 4px;
 }
 
-/* ── Columna derecha: imagen ── */
 .hero-imagen {
     background: var(--crema);
     position: relative;
@@ -283,7 +231,6 @@ img {
     text-align: center;
 }
 
-/* El emoji de gafa flota arriba y abajo */
 .icono-gafa {
     font-size: 120px;
     opacity: 0.4;
@@ -295,17 +242,9 @@ img {
     50%       { transform: translateY(-16px); }
 }
 
-.placeholder-texto {
-    font-family: var(--fuente-tit);
-    font-size: 16px;
-}
+.placeholder-texto { font-family: var(--fuente-tit); font-size: 16px; }
+.placeholder-sub   { font-size: 13px; opacity: 0.6; }
 
-.placeholder-sub {
-    font-size: 13px;
-    opacity: 0.6;
-}
-
-/* Tarjetita flotante en la esquina */
 .hero-badge {
     position: absolute;
     bottom: 40px;
@@ -317,37 +256,25 @@ img {
     display: flex;
     align-items: center;
     gap: 12px;
-
-    /* Animación de entrada */
     animation: slideUp 0.6s ease 0.4s both;
 }
 
 @keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .hero-badge-icono { font-size: 28px; }
 .hero-badge-texto { font-size: 13px; font-weight: 500; }
 .hero-badge-sub   { font-size: 11px; color: var(--gris); }
 
-
-/* ── 5. SECCIÓN CATEGORÍAS ───────────────────────────
-   Fondo oscuro con las 4 categorías de productos.
-──────────────────────────────────────────────────── */
+/* Categorias */
 .categorias {
     padding: 80px;
     background: var(--negro);
     color: var(--blanco);
 }
 
-/* Cabecera reutilizable (título + enlace "ver todos") */
 .seccion-cabecera {
     display: flex;
     justify-content: space-between;
@@ -360,7 +287,6 @@ img {
     font-size: 36px;
 }
 
-/* La palabra en cursiva dentro del título */
 .seccion-titulo span {
     color: var(--dorado);
     font-style: italic;
@@ -378,7 +304,6 @@ img {
 .ver-todos::after { content: '→'; }
 .ver-todos:hover  { gap: 12px; }
 
-/* Grid de 4 columnas para las categorías */
 .categorias-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -393,7 +318,7 @@ img {
     border: 1px solid #2a2a2a;
     transition: all 0.3s;
     cursor: pointer;
-    color: var(--blanco); /* Heredado por ser un <a> */
+    color: var(--blanco);
 }
 
 .categoria-card:hover {
@@ -402,26 +327,19 @@ img {
     transform: translateY(-4px);
 }
 
-/* Cuando se hace hover, el texto se pone oscuro */
 .categoria-card:hover .cat-nombre,
-.categoria-card:hover .cat-desc {
-    color: var(--negro);
-}
+.categoria-card:hover .cat-desc { color: var(--negro); }
 
 .cat-icono  { font-size: 40px; margin-bottom: 16px; }
 .cat-nombre { font-weight: 500; font-size: 16px; margin-bottom: 8px; }
 .cat-desc   { font-size: 13px; color: #888; line-height: 1.5; }
 
-
-/* ── 6. PRODUCTOS DESTACADOS ─────────────────────────
-   Grid de tarjetas de productos.
-──────────────────────────────────────────────────── */
+/* Productos */
 .destacados {
     padding: 80px;
     background: var(--blanco);
 }
 
-/* Grid de 4 columnas para los productos */
 .productos-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -430,7 +348,7 @@ img {
 
 .producto-card {
     border-radius: var(--radio);
-    overflow: hidden;      /* Las esquinas redondeadas afectan al contenido */
+    overflow: hidden;
     background: var(--crema);
     transition: all 0.3s;
     cursor: pointer;
@@ -441,7 +359,6 @@ img {
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
 }
 
-/* Zona de la imagen del producto */
 .producto-imagen {
     height: 200px;
     background: var(--gris-claro);
@@ -449,10 +366,9 @@ img {
     align-items: center;
     justify-content: center;
     font-size: 60px;
-    position: relative; /* Para el badge de oferta */
+    position: relative;
 }
 
-/* Etiqueta "OFERTA" encima de la imagen */
 .producto-badge-oferta {
     position: absolute;
     top: 12px;
@@ -463,7 +379,6 @@ img {
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 20px;
-    letter-spacing: 0.5px;
 }
 
 .producto-info    { padding: 20px; }
@@ -482,19 +397,14 @@ img {
     margin-bottom: 12px;
 }
 
-/* Fila con precio y botón de añadir */
 .producto-pie {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.producto-precio {
-    font-size: 20px;
-    font-weight: 700;
-}
+.producto-precio       { font-size: 20px; font-weight: 700; }
 
-/* Precio tachado cuando hay oferta */
 .producto-precio-antes {
     font-size: 13px;
     color: var(--gris);
@@ -502,14 +412,13 @@ img {
     margin-left: 6px;
 }
 
-/* Botón redondo "+" para añadir al carrito */
 .btn-anadir {
     background: var(--negro);
     color: var(--blanco);
     border: none;
     width: 36px;
     height: 36px;
-    border-radius: 50%;   /* Perfectamente redondo */
+    border-radius: 50%;
     font-size: 18px;
     cursor: pointer;
     transition: all 0.2s;
@@ -520,13 +429,10 @@ img {
 
 .btn-anadir:hover {
     background: var(--dorado);
-    transform: rotate(90deg); /* Gira al hacer hover */
+    transform: rotate(90deg);
 }
 
-
-/* ── 7. BANNER RECOMENDADOR ──────────────────────────
-   Sección oscura que promociona el recomendador facial.
-──────────────────────────────────────────────────── */
+/* Banner recomendador */
 .banner-recomendador {
     margin: 0 80px 80px;
     background: var(--negro);
@@ -541,7 +447,6 @@ img {
     color: var(--blanco);
 }
 
-/* Círculo decorativo de fondo */
 .banner-recomendador::before {
     content: '';
     position: absolute;
@@ -551,7 +456,7 @@ img {
     height: 300px;
     background: radial-gradient(circle, rgba(201, 169, 110, 0.2) 0%, transparent 70%);
     border-radius: 50%;
-    pointer-events: none; /* No interfiere con los clics */
+    pointer-events: none;
 }
 
 .banner-etiqueta {
@@ -569,10 +474,7 @@ img {
     margin-bottom: 20px;
 }
 
-.banner-titulo em {
-    color: var(--dorado);
-    font-style: italic;
-}
+.banner-titulo em { color: var(--dorado); font-style: italic; }
 
 .banner-desc {
     color: #aaa;
@@ -597,10 +499,8 @@ img {
 .btn-recomendador:hover {
     background: var(--blanco);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(201, 169, 110, 0.4);
 }
 
-/* Grid de las 5 formas de cara */
 .caras-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -617,25 +517,18 @@ img {
 }
 
 .cara-item:hover,
-.cara-item.activo {
-    border-color: var(--dorado);
-    background: #222;
-}
+.cara-item.activo { border-color: var(--dorado); background: #222; }
 
 .cara-emoji { font-size: 28px; margin-bottom: 6px; }
 .cara-label { font-size: 11px; color: #888; }
 
-
-/* ── 8. FOOTER ───────────────────────────────────────
-   Pie de página con 4 columnas de información.
-──────────────────────────────────────────────────── */
+/* Footer */
 footer {
     background: var(--negro);
     color: var(--blanco);
     padding: 60px 80px 30px;
 }
 
-/* Grid: columna ancha para la marca + 3 iguales para links */
 .footer-grid {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -650,14 +543,8 @@ footer {
 }
 
 .footer-logo span { color: var(--dorado); }
+.footer-desc      { color: #888; font-size: 14px; line-height: 1.7; }
 
-.footer-desc {
-    color: #888;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* Título de cada columna del footer */
 .footer-col h4 {
     font-size: 13px;
     letter-spacing: 2px;
@@ -666,19 +553,11 @@ footer {
     margin-bottom: 20px;
 }
 
-.footer-col ul { list-style: none; }
-
-.footer-col ul li { margin-bottom: 10px; }
-
-.footer-col ul li a {
-    color: #888;
-    font-size: 14px;
-    transition: color 0.2s;
-}
-
+.footer-col ul            { list-style: none; }
+.footer-col ul li         { margin-bottom: 10px; }
+.footer-col ul li a       { color: #888; font-size: 14px; transition: color 0.2s; }
 .footer-col ul li a:hover { color: var(--blanco); }
 
-/* Línea final del footer */
 .footer-bottom {
     border-top: 1px solid #222;
     padding-top: 24px;
@@ -687,16 +566,9 @@ footer {
     align-items: center;
 }
 
-.footer-bottom p {
-    color: #555;
-    font-size: 13px;
-}
+.footer-bottom p { color: #555; font-size: 13px; }
 
-
-/* ── 9. ANIMACIONES DE SCROLL ────────────────────────
-   Los elementos con clase "animar" empiezan invisibles.
-   El JavaScript les añade "visible" cuando entran en pantalla.
-──────────────────────────────────────────────────── */
+/* Animaciones de scroll */
 .animar {
     opacity: 0;
     transform: translateY(30px);
@@ -708,55 +580,26 @@ footer {
     transform: translateY(0);
 }
 
-
-/* ── 10. RESPONSIVE ──────────────────────────────────
-   Adaptamos el diseño a pantallas más pequeñas.
-   768px = tablets, 480px = móviles.
-──────────────────────────────────────────────────── */
+/* Responsive */
 @media (max-width: 1024px) {
-    .navbar { padding: 0 30px; }
-
-    /* El hero pasa a una sola columna */
-    .hero { grid-template-columns: 1fr; }
-    .hero-imagen { height: 400px; }
-    .hero-texto  { padding: 60px 30px; }
-
+    .navbar          { padding: 0 30px; }
+    .hero            { grid-template-columns: 1fr; }
+    .hero-imagen     { height: 400px; }
+    .hero-texto      { padding: 60px 30px; }
     .categorias,
-    .destacados { padding: 60px 30px; }
-
-    /* Categorías: 2 columnas en tablet */
+    .destacados      { padding: 60px 30px; }
     .categorias-grid { grid-template-columns: repeat(2, 1fr); }
-
-    /* Productos: 2 columnas en tablet */
     .productos-grid  { grid-template-columns: repeat(2, 1fr); }
-
-    .banner-recomendador {
-        margin: 0 30px 60px;
-        padding: 40px;
-        grid-template-columns: 1fr; /* Una sola columna */
-    }
-
-    footer          { padding: 40px 30px 20px; }
-    .footer-grid    { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .banner-recomendador { margin: 0 30px 60px; padding: 40px; grid-template-columns: 1fr; }
+    footer           { padding: 40px 30px 20px; }
+    .footer-grid     { grid-template-columns: 1fr 1fr; gap: 30px; }
 }
 
 @media (max-width: 480px) {
-    /* En móvil ocultamos los links del navbar */
-    .navbar-links { display: none; }
-
-    /* Todo a una columna */
+    .navbar-links    { display: none; }
     .categorias-grid { grid-template-columns: 1fr; }
     .productos-grid  { grid-template-columns: 1fr; }
-
-    /* Stats en vertical */
-    .hero-stats { flex-direction: column; gap: 20px; }
-
-    /* Footer en una columna */
-    .footer-grid { grid-template-columns: 1fr; }
-
-    .footer-bottom {
-        flex-direction: column;
-        gap: 8px;
-        text-align: center;
-    }
+    .hero-stats      { flex-direction: column; gap: 20px; }
+    .footer-grid     { grid-template-columns: 1fr; }
+    .footer-bottom   { flex-direction: column; gap: 8px; text-align: center; }
 }

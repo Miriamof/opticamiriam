@@ -1,12 +1,5 @@
-/* ═══════════════════════════════════════════════════
-   ÓpticaMiriam — cuenta.css
-   Estilos de mi-cuenta.html
-═══════════════════════════════════════════════════ */
-
-
-/* ── LAYOUT PRINCIPAL ────────────────────────────────
-   Sidebar (izq) + contenido (der)
-──────────────────────────────────────────────────── */
+/*Estilos de mi-cuenta.html*/
+/* LAYOUT PRINCIPAL*/
 .cuenta-layout {
     display: grid;
     grid-template-columns: 280px 1fr;
@@ -14,9 +7,7 @@
     padding-top: 72px;
 }
 
-
-/* ── SIDEBAR ─────────────────────────────────────────
-──────────────────────────────────────────────────── */
+/*SIDEBAR  */
 .cuenta-sidebar {
     background: var(--negro);
     color: var(--blanco);
@@ -104,20 +95,14 @@
     margin: 8px 0;
 }
 
-
-/* ── CONTENIDO PRINCIPAL ─────────────────────────────
-──────────────────────────────────────────────────── */
+/*CONTENIDO PRINCIPAL */
 .cuenta-contenido {
     padding: 48px 60px;
     background: var(--blanco);
 }
-
-/* Cada sección está oculta por defecto */
 .cuenta-seccion {
     display: none;
 }
-
-/* Solo la sección activa se muestra */
 .cuenta-seccion.activa {
     display: block;
     animation: fadeIn 0.3s ease;
@@ -185,8 +170,7 @@
 }
 
 
-/* ── FORMULARIO DE PERFIL ────────────────────────────
-──────────────────────────────────────────────────── */
+/*FORMULARIO */
 .perfil-form {
     max-width: 540px;
     display: flex;
@@ -223,7 +207,7 @@
     transition: all 0.2s;
 }
 
-/* Input desactivado (modo solo lectura) */
+/* Input desactivado */
 .form-input:disabled {
     background: var(--crema);
     color: var(--gris);
@@ -271,8 +255,7 @@
 .btn-cancelar-edit:hover { border-color: var(--negro); color: var(--negro); }
 
 
-/* ── ESTADÍSTICAS DEL PERFIL ─────────────────────────
-──────────────────────────────────────────────────── */
+/*ESTADÍSTICAS DEL PERFIL */
 .perfil-stats {
     display: flex;
     gap: 20px;
@@ -302,8 +285,7 @@
 }
 
 
-/* ── DIRECCIONES ─────────────────────────────────────
-──────────────────────────────────────────────────── */
+/*DIRECCIONES */
 .direcciones-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -398,9 +380,7 @@
 
 .nueva-texto { font-size: 14px; }
 
-
-/* ── SEGURIDAD ───────────────────────────────────────
-──────────────────────────────────────────────────── */
+/* SEGURIDAD  */
 .zona-peligro {
     margin-top: 48px;
     padding: 28px;
@@ -441,8 +421,7 @@
 }
 
 
-/* ── RESPONSIVE ──────────────────────────────────────
-──────────────────────────────────────────────────── */
+/*RESPONSIVE*/
 @media (max-width: 1024px) {
     .cuenta-layout { grid-template-columns: 240px 1fr; }
     .cuenta-contenido { padding: 32px; }

@@ -1,11 +1,4 @@
-/* ═══════════════════════════════════════════════════
-   ÓpticaMiriam — pedidos.css
-   Estilos de mis-pedidos.html
-═══════════════════════════════════════════════════ */
-
-
-/* ── FILTROS DE ESTADO ───────────────────────────────
-──────────────────────────────────────────────────── */
+/* FILTROS*/
 .pedidos-filtro {
     display: flex;
     gap: 8px;
@@ -32,16 +25,13 @@
     color: var(--blanco);
 }
 
-
-/* ── LISTA DE PEDIDOS ────────────────────────────────
-──────────────────────────────────────────────────── */
+/*LISTA DE PEDIDOS  */
 #listaPedidos {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/* Tarjeta de cada pedido */
 .pedido-card {
     border: 1.5px solid var(--gris-claro);
     border-radius: 16px;
@@ -52,8 +42,6 @@
 
 .pedido-card:hover { box-shadow: var(--sombra); }
 
-
-/* ── Cabecera del pedido ── */
 .pedido-cabecera {
     display: flex;
     justify-content: space-between;
@@ -80,7 +68,6 @@
     color: var(--gris);
 }
 
-/* Badge de estado */
 .pedido-estado {
     padding: 6px 14px;
     border-radius: 20px;
@@ -95,8 +82,6 @@
 .pedido-estado.entregado  { background: #d1fae5; color: #065f46; }
 .pedido-estado.cancelado  { background: #fee2e2; color: #991b1b; }
 
-
-/* ── Productos del pedido ── */
 .pedido-productos {
     padding: 20px 24px;
     display: flex;
@@ -128,8 +113,6 @@
 .mini-cantidad { font-size: 13px; color: var(--gris); }
 .mini-precio  { font-size: 15px; font-weight: 600; }
 
-
-/* ── Pie del pedido: total + acciones ── */
 .pedido-pie {
     display: flex;
     justify-content: space-between;
@@ -182,8 +165,6 @@
 
 .btn-ver-detalle:hover { background: var(--dorado); color: var(--negro); }
 
-
-/* ── Línea de progreso del estado ── */
 .pedido-progreso {
     display: flex;
     align-items: center;
@@ -213,7 +194,6 @@
     transition: all 0.3s;
 }
 
-/* Paso completado: círculo dorado con palomita */
 .progreso-paso.completado .paso-circulo {
     background: var(--dorado);
     color: var(--negro);
@@ -227,7 +207,6 @@
 
 .progreso-paso.completado .paso-label { color: var(--negro); font-weight: 500; }
 
-/* Línea entre pasos */
 .progreso-linea {
     flex: 1;
     height: 2px;
@@ -238,9 +217,7 @@
 
 .progreso-linea.completado { background: var(--dorado); }
 
-
-/* ── SIN PEDIDOS ─────────────────────────────────────
-──────────────────────────────────────────────────── */
+/*SIN PEDIDOS*/
 .sin-pedidos {
     display: flex;
     flex-direction: column;
@@ -264,12 +241,10 @@
     margin-bottom: 8px;
 }
 
-
-/* ── MODAL DE DETALLE ────────────────────────────────
-──────────────────────────────────────────────────── */
+/*MODAL */
 .modal-overlay {
     position: fixed;
-    inset: 0;             /* top:0 right:0 bottom:0 left:0 */
+    inset: 0;      
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(4px);
     z-index: 200;
@@ -277,14 +252,11 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-
-    /* Oculto por defecto */
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s;
 }
 
-/* Cuando está activo se muestra */
 .modal-overlay.activo {
     opacity: 1;
     pointer-events: all;
@@ -374,7 +346,6 @@
     font-size: 13px;
 }
 
-/* Productos dentro del modal */
 .modal-producto {
     display: flex;
     align-items: center;
@@ -401,8 +372,6 @@
 .modal-prod-nombre  { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
 .modal-prod-cantidad { font-size: 12px; color: var(--gris); }
 .modal-prod-precio  { font-size: 15px; font-weight: 700; }
-
-/* Total final del modal */
 .modal-total {
     display: flex;
     justify-content: space-between;
@@ -417,14 +386,10 @@
     font-size: 24px;
 }
 
-
-/* ── RESPONSIVE ──────────────────────────────────────
-──────────────────────────────────────────────────── */
+/*RESPONSIVE */
 @media (max-width: 768px) {
     .seccion-cabecera-cuenta { flex-direction: column; gap: 16px; align-items: flex-start; }
     .pedido-cabecera { flex-direction: column; align-items: flex-start; gap: 10px; }
     .pedido-pie      { flex-direction: column; align-items: flex-start; gap: 12px; }
-
-    /* Ocultamos la barra de progreso en móvil para simplificar */
     .pedido-progreso { display: none; }
 }

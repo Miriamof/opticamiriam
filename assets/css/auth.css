@@ -1,23 +1,13 @@
-/* ═══════════════════════════════════════════════════
-   ÓpticaMiriam — auth.css
-   Estilos compartidos para login.html y registro.html
-═══════════════════════════════════════════════════ */
+/*Estilos de login y registro */
 
-
-/* ── ESTRUCTURA DE LA PÁGINA ─────────────────────────
-   Dos columnas: lateral decorativa + formulario.
-   En móvil se apila en una sola columna.
-──────────────────────────────────────────────────── */
 .auth-pagina {
     min-height: 100vh;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    padding-top: 72px; /* Espacio para la navbar fija */
+    padding-top: 72px;
 }
 
-
-/* ── COLUMNA IZQUIERDA (decorativa) ──────────────────
-──────────────────────────────────────────────────── */
+/* Columna izquierda decorativa */
 .auth-lateral {
     background: var(--negro);
     color: var(--blanco);
@@ -26,11 +16,11 @@
     justify-content: center;
     padding: 60px;
     position: relative;
-    overflow: hidden;   /* Para que el círculo decorativo no se salga */
+    overflow: hidden;
 }
 
 .auth-lateral-contenido {
-    position: relative; /* Por encima del círculo decorativo */
+    position: relative;
     z-index: 1;
     max-width: 420px;
 }
@@ -41,9 +31,7 @@
     margin-bottom: 48px;
 }
 
-.auth-lateral-logo span {
-    color: var(--dorado);
-}
+.auth-lateral-logo span { color: var(--dorado); }
 
 .auth-lateral-titulo {
     font-family: var(--fuente-tit);
@@ -64,7 +52,6 @@
     margin-bottom: 40px;
 }
 
-/* Lista de beneficios */
 .auth-beneficios {
     list-style: none;
     display: flex;
@@ -83,10 +70,9 @@
 .beneficio-icono {
     color: var(--dorado);
     font-size: 12px;
-    flex-shrink: 0; /* El icono no se encoge */
+    flex-shrink: 0;
 }
 
-/* Círculo decorativo de fondo */
 .auth-deco-circulo {
     position: absolute;
     bottom: -100px;
@@ -98,16 +84,14 @@
     pointer-events: none;
 }
 
-
-/* ── COLUMNA DERECHA (formulario) ────────────────────
-──────────────────────────────────────────────────── */
+/* Columna derecha formulario */
 .auth-formulario-wrap {
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 60px 40px;
     background: var(--blanco);
-    overflow-y: auto; /* Scroll si el formulario es muy largo */
+    overflow-y: auto;
 }
 
 .auth-formulario {
@@ -115,9 +99,7 @@
     max-width: 440px;
 }
 
-.auth-cabecera {
-    margin-bottom: 36px;
-}
+.auth-cabecera { margin-bottom: 36px; }
 
 .auth-titulo {
     font-family: var(--fuente-tit);
@@ -136,13 +118,9 @@
     transition: color 0.2s;
 }
 
-.auth-link:hover {
-    color: var(--dorado-osc);
-}
+.auth-link:hover { color: var(--dorado-osc); }
 
-
-/* ── MENSAJES DE ERROR / ÉXITO ───────────────────────
-──────────────────────────────────────────────────── */
+/* Mensajes error y éxito */
 .auth-mensaje {
     display: flex;
     align-items: center;
@@ -167,19 +145,14 @@
 
 .mensaje-icono { font-size: 18px; }
 
+/* Formulario */
+.form-grupo { margin-bottom: 20px; }
 
-/* ── GRUPOS DE FORMULARIO ────────────────────────────
-──────────────────────────────────────────────────── */
-.form-grupo {
-    margin-bottom: 20px;
-}
-
-/* Dos inputs en la misma fila (nombre + apellidos) */
 .form-fila-doble {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
-    margin-bottom: 0; /* El margin lo pone cada form-grupo dentro */
+    margin-bottom: 0;
 }
 
 .form-label {
@@ -188,10 +161,8 @@
     font-weight: 500;
     color: var(--negro);
     margin-bottom: 8px;
-    letter-spacing: 0.2px;
 }
 
-/* Label y enlace "¿olvidaste?" en la misma línea */
 .label-con-link {
     display: flex;
     justify-content: space-between;
@@ -199,9 +170,7 @@
     margin-bottom: 8px;
 }
 
-.label-con-link .form-label {
-    margin-bottom: 0;
-}
+.label-con-link .form-label { margin-bottom: 0; }
 
 .form-input {
     width: 100%;
@@ -216,37 +185,27 @@
     outline: none;
 }
 
-/* Cuando el input está enfocado */
 .form-input:focus {
     border-color: var(--dorado);
     box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
 }
 
-/* Cuando el input tiene un error */
 .form-input.input-error {
     border-color: #e74c3c;
     box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
 }
 
-/* Texto de error debajo del input */
 .form-error {
     display: block;
     font-size: 12px;
     color: #e74c3c;
     margin-top: 6px;
-    min-height: 16px; /* Para que no salte el layout cuando aparece */
+    min-height: 16px;
 }
 
-
-/* ── INPUT CON BOTÓN DE VER CONTRASEÑA ───────────────
-──────────────────────────────────────────────────── */
-.input-con-icono {
-    position: relative;
-}
-
-.input-con-icono .form-input {
-    padding-right: 48px; /* Espacio para el botón */
-}
+/* Input con botón ver contraseña */
+.input-con-icono { position: relative; }
+.input-con-icono .form-input { padding-right: 48px; }
 
 .btn-ver-pass {
     position: absolute;
@@ -264,9 +223,7 @@
 
 .btn-ver-pass:hover { opacity: 1; }
 
-
-/* ── BARRA DE SEGURIDAD DE CONTRASEÑA ────────────────
-──────────────────────────────────────────────────── */
+/* Barra de seguridad contraseña */
 .pass-seguridad {
     margin-top: 8px;
     display: flex;
@@ -296,49 +253,37 @@
     transition: color 0.3s;
 }
 
-
-/* ── CHECKBOX PERSONALIZADO ──────────────────────────
-──────────────────────────────────────────────────── */
-.form-check {
-    margin-top: 4px;
-}
+/* Checkbox personalizado */
+.form-check { margin-top: 4px; }
 
 .check-label {
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 14px;
-    color: 222;
+    color: #222;
     cursor: pointer;
-    line-height: nowrap;
 }
 
-/* Ocultamos el checkbox nativo */
-.check-label input[type="checkbox"] {
-    display: none;
-}
+.check-label input[type="checkbox"] { display: none; }
 
-/* Nuestro checkbox personalizado */
 .check-custom {
     width: 18px;
     height: 18px;
-    min-width: 18px; /* No se encoge */
+    min-width: 18px;
     border: 1.5px solid var(--gris-claro);
     border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 2px;
     transition: all 0.2s;
 }
 
-/* Cuando está marcado */
 .check-label input:checked + .check-custom {
     background: var(--dorado);
     border-color: var(--dorado);
 }
 
-/* La palomita de confirmación */
 .check-label input:checked + .check-custom::after {
     content: '✓';
     color: var(--negro);
@@ -346,9 +291,7 @@
     font-weight: 700;
 }
 
-
-/* ── BOTÓN PRINCIPAL ─────────────────────────────────
-──────────────────────────────────────────────────── */
+/* Botón principal */
 .btn-auth {
     width: 100%;
     padding: 15px;
@@ -370,13 +313,9 @@
     box-shadow: 0 8px 24px rgba(201, 169, 110, 0.3);
 }
 
-.btn-auth:active {
-    transform: translateY(0);
-}
+.btn-auth:active { transform: translateY(0); }
 
-
-/* ── SEPARADOR ───────────────────────────────────────
-──────────────────────────────────────────────────── */
+/* Separador */
 .auth-separador {
     text-align: center;
     font-size: 13px;
@@ -385,7 +324,6 @@
     position: relative;
 }
 
-/* Líneas a los lados del "o entra con" */
 .auth-separador::before,
 .auth-separador::after {
     content: '';
@@ -399,9 +337,7 @@
 .auth-separador::before { left: 0; }
 .auth-separador::after  { right: 0; }
 
-
-/* ── BOTONES SOCIALES ────────────────────────────────
-──────────────────────────────────────────────────── */
+/* Botones sociales */
 .auth-social {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -430,32 +366,16 @@
     background: var(--crema);
 }
 
-/* La "f" de Facebook */
 .btn-social span {
     font-weight: 700;
     font-size: 16px;
     color: #1877f2;
 }
 
-
-/* ── RESPONSIVE ──────────────────────────────────────
-──────────────────────────────────────────────────── */
+/* Responsive */
 @media (max-width: 768px) {
-    /* En móvil ocultamos la columna decorativa */
-    .auth-pagina {
-        grid-template-columns: 1fr;
-    }
-
-    .auth-lateral {
-        display: none;
-    }
-
-    .auth-formulario-wrap {
-        padding: 40px 24px;
-    }
-
-    /* Los dos inputs en una sola columna */
-    .form-fila-doble {
-        grid-template-columns: 1fr;
-    }
+    .auth-pagina          { grid-template-columns: 1fr; }
+    .auth-lateral         { display: none; }
+    .auth-formulario-wrap { padding: 40px 24px; }
+    .form-fila-doble      { grid-template-columns: 1fr; }
 }

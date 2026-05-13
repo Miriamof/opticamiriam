@@ -1,14 +1,6 @@
-/* ═══════════════════════════════════════════════════
-   ÓpticaMiriam — producto.css
-   Estilos de la ficha de producto
-═══════════════════════════════════════════════════ */
-
-
-/* ── MIGAS DE PAN (breadcrumb) ───────────────────────
-   Muestra la ruta de navegación: Inicio > Catálogo > Producto
-──────────────────────────────────────────────────── */
+/*Muestra la ruta de navegación: Inicio > Catálogo > Producto*/
 .breadcrumb {
-    padding: 90px 80px 0;    /* 90px arriba para la navbar fija */
+    padding: 90px 80px 0;    
     font-size: 13px;
     color: var(--gris);
     display: flex;
@@ -25,10 +17,7 @@
 
 .breadcrumb-sep { color: var(--gris-claro); }
 
-
-/* ── FICHA DEL PRODUCTO ──────────────────────────────
-   Dos columnas: galería (izq) + información (der)
-──────────────────────────────────────────────────── */
+/*FICHA DEL PRODUCTO*/
 .producto-seccion {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -38,16 +27,13 @@
     margin: 0 auto;
 }
 
-
-/* ── GALERÍA ─────────────────────────────────────────
-──────────────────────────────────────────────────── */
+/*GALERÍA */
 .galeria {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-/* Imagen principal grande */
 .galeria-principal {
     background: var(--crema);
     border-radius: 20px;
@@ -60,7 +46,6 @@
     border: 1px solid var(--gris-claro);
 }
 
-/* Fila de miniaturas */
 .galeria-miniaturas {
     display: flex;
     gap: 12px;
@@ -91,9 +76,6 @@
     background: #f5eddf;
 }
 
-
-/* ── INFORMACIÓN DEL PRODUCTO ────────────────────────
-──────────────────────────────────────────────────── */
 .producto-info {
     display: flex;
     flex-direction: column;
@@ -115,7 +97,6 @@
     line-height: 1.15;
 }
 
-/* Fila de estrellas y número de reseñas */
 .producto-rating {
     display: flex;
     align-items: center;
@@ -179,7 +160,6 @@
     border-bottom: 1px solid var(--gris-claro);
 }
 
-/* Tabla de detalles técnicos */
 .producto-detalles {
     display: flex;
     flex-direction: column;
@@ -287,9 +267,7 @@
     transform: translateY(-1px);
 }
 
-
-/* ── SECCIÓN DE RESEÑAS ──────────────────────────────
-──────────────────────────────────────────────────── */
+/*RESEÑAS*/
 .resenas-seccion {
     padding: 0 80px 80px;
     max-width: 1300px;
@@ -307,7 +285,6 @@
     font-size: 32px;
 }
 
-/* Layout: resumen (izq) + lista (der) */
 .resenas-layout {
     display: grid;
     grid-template-columns: 260px 1fr;
@@ -315,7 +292,6 @@
     align-items: start;
 }
 
-/* Columna izquierda: resumen numérico */
 .resenas-resumen {
     background: var(--crema);
     border-radius: var(--radio);
@@ -340,7 +316,6 @@
     margin-bottom: 24px;
 }
 
-/* Barras por cada estrella */
 .barras-estrellas {
     display: flex;
     flex-direction: column;
@@ -371,14 +346,12 @@
     transition: width 0.6s ease;
 }
 
-/* Lista de reseñas */
 .resenas-lista {
     display: flex;
     flex-direction: column;
     gap: 24px;
 }
 
-/* Tarjeta de reseña */
 .resena-card {
     background: var(--blanco);
     border: 1px solid var(--gris-claro);
@@ -398,7 +371,6 @@
     margin-bottom: 14px;
 }
 
-/* Avatar circular con la inicial del nombre */
 .resena-avatar {
     width: 44px;
     height: 44px;
@@ -425,7 +397,6 @@
     margin-top: 2px;
 }
 
-/* Estrellas de la reseña (alineadas a la derecha) */
 .resena-estrellas {
     margin-left: auto;
     color: var(--dorado);
@@ -439,9 +410,7 @@
     line-height: 1.7;
 }
 
-
-/* ── RESPONSIVE ──────────────────────────────────────
-──────────────────────────────────────────────────── */
+/*RESPONSIVE */
 @media (max-width: 1024px) {
     .breadcrumb        { padding: 90px 30px 0; }
     .producto-seccion  { padding: 30px 30px 60px; gap: 40px; }
@@ -449,7 +418,6 @@
 }
 
 @media (max-width: 768px) {
-    /* Ficha: una sola columna */
     .producto-seccion {
         grid-template-columns: 1fr;
         padding: 20px 20px 40px;
@@ -459,7 +427,6 @@
 
     .galeria-principal { height: 280px; font-size: 80px; }
 
-    /* Reseñas: una sola columna */
     .resenas-layout {
         grid-template-columns: 1fr;
     }
