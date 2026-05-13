@@ -1,0 +1,504 @@
+/* ═══════════════════════════════════════════════════
+   ÓpticaMiriam — catalogo.css
+   Estilos exclusivos de la página de catálogo
+═══════════════════════════════════════════════════ */
+
+
+/* ── CABECERA DEL CATÁLOGO ───────────────────────────
+──────────────────────────────────────────────────── */
+.catalogo-header {
+    padding: 120px 80px 60px;
+    background: var(--negro);
+    color: var(--blanco);
+}
+
+.catalogo-titulo {
+    font-family: var(--fuente-tit);
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.1;
+    margin: 12px 0 16px;
+}
+
+.catalogo-titulo em {
+    color: var(--dorado);
+    font-style: italic;
+}
+
+.catalogo-subtitulo {
+    font-size: 16px;
+    color: #aaa;
+    max-width: 500px;
+    line-height: 1.7;
+}
+
+
+/* ── LAYOUT PRINCIPAL ────────────────────────────────
+   Sidebar de filtros (izquierda) + productos (derecha)
+   Usamos CSS Grid para la distribución.
+──────────────────────────────────────────────────── */
+.catalogo-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Sidebar fijo + contenido flexible */
+    gap: 0;
+    min-height: 70vh;
+    align-items: start;
+}
+
+
+/* ── SIDEBAR DE FILTROS ──────────────────────────────
+──────────────────────────────────────────────────── */
+.filtros-sidebar {
+    padding: 36px 28px;
+    background: var(--crema);
+    border-right: 1px solid var(--gris-claro);
+    position: sticky;   /* Se queda fijo mientras haces scroll */
+    top: 72px;          /* Justo debajo de la navbar */
+    height: calc(100vh - 72px);
+    overflow-y: auto;   /* Scroll interno si hay muchos filtros */
+}
+
+.filtros-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.filtros-titulo {
+    font-family: var(--fuente-tit);
+    font-size: 22px;
+}
+
+.btn-limpiar {
+    background: none;
+    border: none;
+    font-family: var(--fuente-cpo);
+    font-size: 13px;
+    color: var(--dorado);
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.btn-limpiar:hover { color: var(--dorado-osc); }
+
+/* Cada grupo de filtro */
+.filtro-grupo {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.filtro-grupo:last-child {
+    border-bottom: none;
+}
+
+.filtro-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 14px;
+}
+
+/* ── Buscador ── */
+.buscador-wrap {
+    position: relative;
+}
+
+.buscador-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--gris-claro);
+    border-radius: var(--radio);
+    font-family: var(--fuente-cpo);
+    font-size: 14px;
+    background: var(--blanco);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.buscador-input:focus {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
+}
+
+/* ── Radio buttons de categoría (forma de píldora) ── */
+.filtro-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Ocultamos el radio nativo */
+.filtro-check input[type="radio"] {
+    display: none;
+}
+
+.check-pill {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1.5px solid var(--gris-claro);
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--blanco);
+    color: var(--gris);
+    white-space: nowrap;
+}
+
+.check-pill:hover {
+    border-color: var(--dorado);
+    color: var(--negro);
+}
+
+/* Píldora activa */
+.filtro-check.activo .check-pill,
+.filtro-check input:checked + .check-pill {
+    background: var(--negro);
+    border-color: var(--negro);
+    color: var(--blanco);
+}
+
+/* ── Rango de precio ── */
+.rango-precio {
+    width: 100%;
+    margin: 8px 0;
+    accent-color: var(--dorado); /* Color del thumb y track en navegadores modernos */
+    cursor: pointer;
+}
+
+.rango-etiquetas {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--gris);
+    margin-top: 4px;
+}
+
+/* ── Checkboxes de material ── */
+.filtro-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filtro-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--negro);
+}
+
+.filtro-checkbox input[type="checkbox"] {
+    display: none;
+}
+
+.checkbox-custom {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border: 1.5px solid var(--gris-claro);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: var(--blanco);
+}
+
+.filtro-checkbox input:checked + .checkbox-custom {
+    background: var(--dorado);
+    border-color: var(--dorado);
+}
+
+.filtro-checkbox input:checked + .checkbox-custom::after {
+    content: '✓';
+    color: var(--negro);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ── Banner recomendador dentro del sidebar ── */
+.filtros-banner {
+    background: var(--negro);
+    color: var(--blanco);
+    border-radius: var(--radio);
+    padding: 24px;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.filtros-banner-icono {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.filtros-banner-texto {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.filtros-banner-btn {
+    display: block;
+    background: var(--dorado);
+    color: var(--negro);
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.filtros-banner-btn:hover {
+    background: var(--blanco);
+    transform: translateY(-1px);
+}
+
+
+/* ── ZONA PRINCIPAL DE PRODUCTOS ─────────────────────
+──────────────────────────────────────────────────── */
+.catalogo-main {
+    padding: 36px 40px;
+}
+
+/* Barra superior: contador + ordenación */
+.catalogo-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.resultados-texto {
+    font-size: 15px;
+    color: var(--gris);
+}
+
+.resultados-texto strong {
+    color: var(--negro);
+}
+
+.ordenar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ordenar-select {
+    padding: 9px 14px;
+    border: 1.5px solid var(--gris-claro);
+    border-radius: var(--radio);
+    font-family: var(--fuente-cpo);
+    font-size: 14px;
+    background: var(--blanco);
+    color: var(--negro);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.ordenar-select:focus {
+    border-color: var(--dorado);
+}
+
+/* Grid de productos: 3 columnas */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* ── Tarjeta de producto ── */
+.producto-card {
+    border-radius: var(--radio);
+    overflow: hidden;
+    background: var(--crema);
+    transition: all 0.3s;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.producto-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    border-color: var(--gris-claro);
+}
+
+.producto-imagen {
+    height: 200px;
+    background: var(--gris-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+}
+
+/* Badge de oferta */
+.producto-badge-oferta {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--dorado);
+    color: var(--negro);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+}
+
+/* Badge de top/destacado */
+.producto-badge-top {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--negro);
+    color: var(--blanco);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.producto-info    { padding: 18px; }
+
+.producto-cat {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--dorado);
+    margin-bottom: 6px;
+}
+
+.producto-nombre {
+    font-family: var(--fuente-tit);
+    font-size: 17px;
+    margin-bottom: 6px;
+    line-height: 1.3;
+}
+
+.producto-material {
+    font-size: 12px;
+    color: var(--gris);
+    margin-bottom: 14px;
+    text-transform: capitalize;
+}
+
+.producto-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.producto-precio {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.producto-precio-antes {
+    font-size: 13px;
+    color: var(--gris);
+    text-decoration: line-through;
+    margin-left: 6px;
+}
+
+.btn-anadir {
+    background: var(--negro);
+    color: var(--blanco);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-anadir:hover {
+    background: var(--dorado);
+    transform: rotate(90deg);
+}
+
+/* ── Sin resultados ── */
+.sin-resultados {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    text-align: center;
+    gap: 12px;
+}
+
+.sin-resultados-icono {
+    font-size: 56px;
+    margin-bottom: 8px;
+}
+
+.sin-resultados h3 {
+    font-family: var(--fuente-tit);
+    font-size: 24px;
+}
+
+.sin-resultados p {
+    color: var(--gris);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+
+/* ── RESPONSIVE ──────────────────────────────────────
+──────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .catalogo-header { padding: 100px 30px 40px; }
+
+    /* Sidebar se convierte en barra superior */
+    .catalogo-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros-sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--gris-claro);
+        padding: 24px 30px;
+    }
+
+    /* Filtros en horizontal en tablet */
+    .filtro-grupo {
+        display: inline-block;
+        margin-right: 24px;
+        border-bottom: none;
+        padding-bottom: 0;
+        vertical-align: top;
+    }
+
+    .filtros-banner { display: none; } /* Ocultamos el banner en tablet */
+
+    .catalogo-main { padding: 24px 30px; }
+
+    .productos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .catalogo-header { padding: 100px 20px 30px; }
+    .catalogo-main   { padding: 20px; }
+    .productos-grid  { grid-template-columns: 1fr; }
+    .catalogo-topbar { flex-direction: column; gap: 12px; align-items: flex-start; }
+}

@@ -1,0 +1,472 @@
+/* ═══════════════════════════════════════════════════
+   ÓpticaMiriam — producto.css
+   Estilos de la ficha de producto
+═══════════════════════════════════════════════════ */
+
+
+/* ── MIGAS DE PAN (breadcrumb) ───────────────────────
+   Muestra la ruta de navegación: Inicio > Catálogo > Producto
+──────────────────────────────────────────────────── */
+.breadcrumb {
+    padding: 90px 80px 0;    /* 90px arriba para la navbar fija */
+    font-size: 13px;
+    color: var(--gris);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.breadcrumb a {
+    color: var(--gris);
+    transition: color 0.2s;
+}
+
+.breadcrumb a:hover { color: var(--dorado); }
+
+.breadcrumb-sep { color: var(--gris-claro); }
+
+
+/* ── FICHA DEL PRODUCTO ──────────────────────────────
+   Dos columnas: galería (izq) + información (der)
+──────────────────────────────────────────────────── */
+.producto-seccion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 40px 80px 80px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+
+/* ── GALERÍA ─────────────────────────────────────────
+──────────────────────────────────────────────────── */
+.galeria {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Imagen principal grande */
+.galeria-principal {
+    background: var(--crema);
+    border-radius: 20px;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+    transition: all 0.3s;
+    border: 1px solid var(--gris-claro);
+}
+
+/* Fila de miniaturas */
+.galeria-miniaturas {
+    display: flex;
+    gap: 12px;
+}
+
+.miniatura {
+    flex: 1;
+    background: var(--crema);
+    border-radius: var(--radio);
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.miniatura:hover {
+    border-color: var(--gris-claro);
+    transform: translateY(-2px);
+}
+
+/* Miniatura seleccionada */
+.miniatura.activa {
+    border-color: var(--dorado);
+    background: #f5eddf;
+}
+
+
+/* ── INFORMACIÓN DEL PRODUCTO ────────────────────────
+──────────────────────────────────────────────────── */
+.producto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 8px;
+}
+
+.producto-cat {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--dorado);
+    font-weight: 500;
+}
+
+.producto-nombre {
+    font-family: var(--fuente-tit);
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.15;
+}
+
+/* Fila de estrellas y número de reseñas */
+.producto-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.estrellas {
+    color: var(--dorado);
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.estrellas.grande { font-size: 28px; }
+
+.rating-numero {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.rating-resenas {
+    font-size: 14px;
+    color: var(--gris);
+}
+
+/* Precios */
+.producto-precio-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.precio-actual {
+    font-family: var(--fuente-tit);
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--negro);
+}
+
+.precio-antes {
+    font-size: 20px;
+    color: var(--gris);
+    text-decoration: line-through;
+}
+
+.precio-ahorro {
+    background: #fff3cd;
+    color: #856404;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* Descripción */
+.producto-descripcion {
+    font-size: 16px;
+    color: var(--gris);
+    line-height: 1.8;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+/* Tabla de detalles técnicos */
+.producto-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detalle-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gris-claro);
+    font-size: 14px;
+}
+
+.detalle-fila:last-child { border-bottom: none; }
+
+.detalle-label {
+    font-weight: 500;
+    color: var(--gris);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detalle-valor { color: var(--negro); }
+
+/* Formas de cara recomendadas */
+.producto-formas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.formas-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.forma-tag {
+    background: var(--crema);
+    border: 1px solid var(--gris-claro);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    text-transform: capitalize;
+    color: var(--negro);
+    transition: all 0.2s;
+}
+
+.forma-tag:hover {
+    background: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--negro);
+}
+
+/* Indicador de stock */
+.producto-stock { font-size: 14px; }
+
+.stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.stock.disponible { background: #d1fae5; color: #065f46; }
+.stock.bajo       { background: #fef3c7; color: #92400e; }
+.stock.agotado    { background: #fee2e2; color: #991b1b; }
+
+/* Banner del recomendador */
+.producto-recomendador {
+    background: var(--negro);
+    color: var(--blanco);
+    border-radius: var(--radio);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.recomendador-texto {
+    font-size: 14px;
+    color: #aaa;
+}
+
+.btn-recomendador-mini {
+    background: var(--dorado);
+    color: var(--negro);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.btn-recomendador-mini:hover {
+    background: var(--blanco);
+    transform: translateY(-1px);
+}
+
+
+/* ── SECCIÓN DE RESEÑAS ──────────────────────────────
+──────────────────────────────────────────────────── */
+.resenas-seccion {
+    padding: 0 80px 80px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.resenas-cabecera {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--gris-claro);
+    margin-bottom: 40px;
+}
+
+.resenas-titulo {
+    font-family: var(--fuente-tit);
+    font-size: 32px;
+}
+
+/* Layout: resumen (izq) + lista (der) */
+.resenas-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+/* Columna izquierda: resumen numérico */
+.resenas-resumen {
+    background: var(--crema);
+    border-radius: var(--radio);
+    padding: 28px;
+    text-align: center;
+    position: sticky;
+    top: 90px;
+}
+
+.resumen-numero {
+    font-family: var(--fuente-tit);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.resumen-total {
+    font-size: 13px;
+    color: var(--gris);
+    margin-top: 8px;
+    margin-bottom: 24px;
+}
+
+/* Barras por cada estrella */
+.barras-estrellas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.barra-fila {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gris);
+}
+
+.barra-wrap {
+    flex: 1;
+    height: 6px;
+    background: var(--gris-claro);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.barra-relleno {
+    height: 100%;
+    background: var(--dorado);
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+
+/* Lista de reseñas */
+.resenas-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Tarjeta de reseña */
+.resena-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-claro);
+    border-radius: var(--radio);
+    padding: 24px;
+    transition: box-shadow 0.2s;
+}
+
+.resena-card:hover {
+    box-shadow: var(--sombra);
+}
+
+.resena-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+/* Avatar circular con la inicial del nombre */
+.resena-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: var(--negro);
+    color: var(--blanco);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fuente-tit);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.resena-nombre {
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.resena-fecha {
+    font-size: 12px;
+    color: var(--gris);
+    margin-top: 2px;
+}
+
+/* Estrellas de la reseña (alineadas a la derecha) */
+.resena-estrellas {
+    margin-left: auto;
+    color: var(--dorado);
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.resena-texto {
+    font-size: 15px;
+    color: var(--gris);
+    line-height: 1.7;
+}
+
+
+/* ── RESPONSIVE ──────────────────────────────────────
+──────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .breadcrumb        { padding: 90px 30px 0; }
+    .producto-seccion  { padding: 30px 30px 60px; gap: 40px; }
+    .resenas-seccion   { padding: 0 30px 60px; }
+}
+
+@media (max-width: 768px) {
+    /* Ficha: una sola columna */
+    .producto-seccion {
+        grid-template-columns: 1fr;
+        padding: 20px 20px 40px;
+    }
+
+    .breadcrumb { padding: 90px 20px 0; }
+
+    .galeria-principal { height: 280px; font-size: 80px; }
+
+    /* Reseñas: una sola columna */
+    .resenas-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .resenas-resumen {
+        position: static;
+    }
+
+    .resenas-seccion { padding: 0 20px 40px; }
+}

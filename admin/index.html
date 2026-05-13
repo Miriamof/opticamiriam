@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - ÓpticaMiriam</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="sidebar-logo">Óptica<span>Miriam</span></div>
+    <div class="sidebar-menu">
+        <a href="index.html" class="activo">🏠 Inicio</a>
+        <a href="productos.html">👓 Productos</a>
+        <a href="pedidos.html">📦 Pedidos</a>
+        <hr class="sidebar-sep">
+        <a href="../index.html">🌐 Ver tienda</a>
+        <a href="../login.html" class="danger">🚪 Cerrar sesión</a>
+    </div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="contenido">
+
+    <h1 class="page-titulo">Panel de administración</h1>
+
+    <!-- Tarjetas resumen -->
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icono">👓</div>
+            <div>
+                <div class="card-numero">8</div>
+                <div class="card-label">Productos</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icono">📦</div>
+            <div>
+                <div class="card-numero">3</div>
+                <div class="card-label">Pedidos totales</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icono">⏳</div>
+            <div>
+                <div class="card-numero">1</div>
+                <div class="card-label">Pendientes</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icono">✅</div>
+            <div>
+                <div class="card-numero">2</div>
+                <div class="card-label">Entregados</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accesos rápidos -->
+    <h2 style="margin-bottom: 16px; font-size: 16px; color: #444">Accesos rápidos</h2>
+    <div class="accesos">
+        <a href="productos.html" class="acceso">
+            <div class="acceso-icono">➕</div>
+            <div class="acceso-texto">Añadir producto</div>
+        </a>
+        <a href="pedidos.html" class="acceso">
+            <div class="acceso-icono">📋</div>
+            <div class="acceso-texto">Ver pedidos</div>
+        </a>
+        <a href="productos.html" class="acceso">
+            <div class="acceso-icono">📦</div>
+            <div class="acceso-texto">Gestionar stock</div>
+        </a>
+        <a href="../catalogo.html" class="acceso" target="_blank">
+            <div class="acceso-icono">🛍️</div>
+            <div class="acceso-texto">Ver catálogo</div>
+        </a>
+    </div>
+
+    <!-- Últimos pedidos -->
+    <div class="tabla-wrap">
+        <div class="tabla-header">
+            <h2>Últimos pedidos</h2>
+            <a href="pedidos.html">Ver todos →</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody id="tablaPedidos"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    var pedidos = [
+        { id: 'OM-2025-003', cliente: 'Miriam García',  fecha: '15/03/2025', total: '219,98 €', estado: 'enviado'   },
+        { id: 'OM-2025-002', cliente: 'Carlos López',   fecha: '08/02/2025', total: '149,99 €', estado: 'entregado' },
+        { id: 'OM-2025-001', cliente: 'Ana Martínez',   fecha: '20/01/2025', total: '99,99 €',  estado: 'entregado' },
+    ];
+
+    var html = '';
+    for (var i = 0; i < pedidos.length; i++) {
+        var p = pedidos[i];
+        var estadoTexto = p.estado.charAt(0).toUpperCase() + p.estado.slice(1);
+        html += '<tr>';
+        html += '<td><strong>' + p.id + '</strong></td>';
+        html += '<td>' + p.cliente + '</td>';
+        html += '<td>' + p.fecha + '</td>';
+        html += '<td><strong>' + p.total + '</strong></td>';
+        html += '<td><span class="badge ' + p.estado + '">' + estadoTexto + '</span></td>';
+        html += '</tr>';
+    }
+    document.getElementById('tablaPedidos').innerHTML = html;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión — ÓpticaMiriam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="navbar-logo">Óptica<span>Miriam</span></a>
+    <ul class="navbar-links">
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="recomendador.html">Recomendador</a></li>
+    </ul>
+    <div class="navbar-acciones">
+        <a href="registro.html" class="btn-nav-login">Crear cuenta</a>
+        <a href="carrito.html" class="btn-nav-carrito">🛒 Carrito</a>
+    </div>
+</nav>
+
+<main class="auth-pagina">
+
+    <!-- Columna izquierda: decorativa -->
+    <div class="auth-lateral">
+        <div class="auth-lateral-contenido">
+            <div class="auth-lateral-logo">Óptica<span>Miriam</span></div>
+            <h2 class="auth-lateral-titulo">
+                Bienvenida<br>de <em>vuelta</em>
+            </h2>
+            <p class="auth-lateral-desc">
+                Accede a tu cuenta para ver tus pedidos,
+                guardar tus gafas favoritas y usar el
+                recomendador personalizado.
+            </p>
+            <ul class="auth-beneficios">
+                <li><span class="beneficio-icono">✦</span><span>Tus pedidos siempre a mano</span></li>
+                <li><span class="beneficio-icono">✦</span><span>Lista de deseos guardada</span></li>
+                <li><span class="beneficio-icono">✦</span><span>Recomendaciones personalizadas</span></li>
+            </ul>
+        </div>
+        <div class="auth-deco-circulo"></div>
+    </div>
+
+    <!-- Columna derecha: formulario -->
+    <div class="auth-formulario-wrap">
+        <div class="auth-formulario">
+
+            <div class="auth-cabecera">
+                <h1 class="auth-titulo">Iniciar sesión</h1>
+                <p class="auth-subtitulo">
+                    ¿No tienes cuenta?
+                    <a href="registro.html" class="auth-link">Regístrate gratis</a>
+                </p>
+            </div>
+
+            <div class="auth-mensaje error" id="mensajeError" style="display:none">
+                <span class="mensaje-icono">⚠️</span>
+                <span id="textoError">Email o contraseña incorrectos</span>
+            </div>
+
+            <form id="formLogin" novalidate>
+
+                <div class="form-grupo">
+                    <label class="form-label" for="email">Email</label>
+                    <input
+                        class="form-input"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="tu@email.com"
+                        required
+                        autocomplete="email"
+                    >
+                    <span class="form-error" id="errorEmail"></span>
+                </div>
+
+                <div class="form-grupo">
+                    <div class="label-con-link">
+                        <label class="form-label" for="password">Contraseña</label>
+                        <a href="#" class="auth-link" style="font-size:13px">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    <div class="input-con-icono">
+                        <input
+                            class="form-input"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Tu contraseña"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="btn-ver-pass" id="btnVerPass">👁️</button>
+                    </div>
+                    <span class="form-error" id="errorPassword"></span>
+                </div>
+
+                <div class="form-grupo form-check">
+                    <label class="check-label">
+                        <input type="checkbox" id="recordar" name="recordar">
+                        <span class="check-custom"></span>
+                        Recordarme en este dispositivo
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-auth" id="btnEntrar">
+                    <span class="btn-texto">Entrar</span>
+                    <span class="btn-cargando" style="display:none">Verificando...</span>
+                </button>
+
+            </form>
+
+            <p class="auth-separador">o entra con</p>
+
+            <div class="auth-social">
+                <button class="btn-social">
+                    <img src="https://www.google.com/favicon.ico" alt="Google" width="18">
+                    Google
+                </button>
+                <button class="btn-social">
+                    <span>f</span>
+                    Facebook
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<script>
+    // ── Mostrar / ocultar contraseña ──────────────────
+    document.getElementById('btnVerPass').addEventListener('click', function() {
+        const input = document.getElementById('password');
+        input.type = input.type === 'password' ? 'text' : 'password';
+        this.textContent = input.type === 'password' ? '👁️' : '🙈';
+    });
+
+    // ── Validación y envío ────────────────────────────
+    document.getElementById('formLogin').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Limpiamos errores
+        document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+        document.querySelectorAll('.form-input').forEach(el => el.classList.remove('input-error'));
+        document.getElementById('mensajeError').style.display = 'none';
+
+        const email    = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        let hayErrores = false;
+
+        function mostrarError(idError, idInput, mensaje) {
+            document.getElementById(idError).textContent = mensaje;
+            document.getElementById(idInput).classList.add('input-error');
+            hayErrores = true;
+        }
+
+        if (!email)
+            mostrarError('errorEmail', 'email', 'El email es obligatorio');
+        else if (!email.includes('@'))
+            mostrarError('errorEmail', 'email', 'Introduce un email válido');
+
+        if (!password)
+            mostrarError('errorPassword', 'password', 'La contraseña es obligatoria');
+
+        if (hayErrores) return;
+
+        // Simulamos el envío
+        const btnTexto    = document.querySelector('.btn-texto');
+        const btnCargando = document.querySelector('.btn-cargando');
+        btnTexto.style.display    = 'none';
+        btnCargando.style.display = 'inline';
+
+        // En producción aquí harías fetch('login.php', { method:'POST', ... })
+        setTimeout(() => {
+            btnTexto.style.display    = 'inline';
+            btnCargando.style.display = 'none';
+
+            // Simulamos credenciales correctas para el admin
+            if (email === 'admin@opticamiriam.com' && password === 'admin1234') {
+                window.location.href = 'admin/index.html';
+            } else if (email && password.length >= 6) {
+                window.location.href = 'index.html';
+            } else {
+                // Mostramos error de credenciales
+                document.getElementById('mensajeError').style.display = 'flex';
+                document.getElementById('email').classList.add('input-error');
+                document.getElementById('password').classList.add('input-error');
+            }
+        }, 1500);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,386 @@
+/* ═══════════════════════════════════════════════════
+   ÓpticaMiriam — carrito.css
+═══════════════════════════════════════════════════ */
+
+
+/* ── CABECERA ─────────────────────────────────────────
+──────────────────────────────────────────────────── */
+.carrito-header {
+    padding: 100px 80px 40px;
+    background: var(--negro);
+    color: var(--blanco);
+}
+
+.carrito-header .breadcrumb a { color: #aaa; }
+.carrito-header .breadcrumb   { color: #aaa; }
+
+.carrito-titulo {
+    font-family: var(--fuente-tit);
+    font-size: clamp(36px, 4vw, 56px);
+    margin-top: 8px;
+}
+
+.carrito-titulo em {
+    color: var(--dorado);
+    font-style: italic;
+}
+
+
+/* ── LAYOUT: productos (izq) + resumen (der) ─────────
+──────────────────────────────────────────────────── */
+.carrito-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 40px;
+    padding: 48px 80px 80px;
+    align-items: start;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+
+/* ── LISTA DE PRODUCTOS ──────────────────────────────
+──────────────────────────────────────────────────── */
+.carrito-productos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Cabecera de la lista con contador y botón vaciar */
+.productos-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gris-claro);
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.btn-vaciar {
+    background: none;
+    border: none;
+    font-family: var(--fuente-cpo);
+    font-size: 13px;
+    color: #e74c3c;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-vaciar:hover { opacity: 0.7; }
+
+/* Cada fila de producto en el carrito */
+.carrito-item {
+    display: grid;
+    grid-template-columns: 90px 1fr auto auto auto;
+    align-items: center;
+    gap: 20px;
+    background: var(--blanco);
+    border: 1px solid var(--gris-claro);
+    border-radius: var(--radio);
+    padding: 20px;
+    transition: all 0.3s;
+}
+
+.carrito-item:hover {
+    box-shadow: var(--sombra);
+    border-color: var(--gris-claro);
+}
+
+/* Imagen del producto */
+.item-imagen {
+    width: 90px;
+    height: 90px;
+    background: var(--crema);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    flex-shrink: 0;
+}
+
+/* Información del producto */
+.item-cat {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--dorado);
+    margin-bottom: 6px;
+}
+
+.item-nombre {
+    font-family: var(--fuente-tit);
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.item-precio-unitario {
+    font-size: 13px;
+    color: var(--gris);
+}
+
+/* Selector de cantidad +/- */
+.item-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1.5px solid var(--gris-claro);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.cant-btn {
+    background: none;
+    border: none;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: var(--negro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cant-btn:hover:not(:disabled) { background: var(--crema); }
+.cant-btn:disabled { color: var(--gris-claro); cursor: not-allowed; }
+
+.cant-numero {
+    min-width: 32px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Precio total del item */
+.item-total {
+    font-size: 20px;
+    font-weight: 700;
+    font-family: var(--fuente-tit);
+    min-width: 80px;
+    text-align: right;
+}
+
+/* Botón eliminar */
+.item-eliminar {
+    background: none;
+    border: none;
+    color: var(--gris-claro);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: all 0.2s;
+    line-height: 1;
+}
+
+.item-eliminar:hover {
+    background: #fee2e2;
+    color: #e74c3c;
+}
+
+
+/* ── CARRITO VACÍO ───────────────────────────────────
+──────────────────────────────────────────────────── */
+.carrito-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    text-align: center;
+    gap: 16px;
+    min-height: 50vh;
+}
+
+.vacio-icono {
+    font-size: 80px;
+    opacity: 0.3;
+    margin-bottom: 8px;
+}
+
+.vacio-titulo {
+    font-family: var(--fuente-tit);
+    font-size: 32px;
+}
+
+.vacio-desc {
+    font-size: 16px;
+    color: var(--gris);
+    max-width: 340px;
+    line-height: 1.6;
+}
+
+
+/* ── RESUMEN DEL PEDIDO ──────────────────────────────
+──────────────────────────────────────────────────── */
+.carrito-resumen {
+    background: var(--crema);
+    border-radius: 16px;
+    padding: 32px;
+    position: sticky;   /* Se queda visible al hacer scroll */
+    top: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.resumen-titulo {
+    font-family: var(--fuente-tit);
+    font-size: 22px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+/* Cupón de descuento */
+.cupon-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cupon-fila {
+    display: flex;
+    gap: 8px;
+}
+
+.cupon-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1.5px solid var(--gris-claro);
+    border-radius: var(--radio);
+    font-family: var(--fuente-cpo);
+    font-size: 14px;
+    background: var(--blanco);
+    outline: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: border-color 0.2s;
+}
+
+.cupon-input:focus { border-color: var(--dorado); }
+
+.cupon-btn {
+    background: var(--negro);
+    color: var(--blanco);
+    border: none;
+    padding: 10px 16px;
+    border-radius: var(--radio);
+    font-family: var(--fuente-cpo);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.cupon-btn:hover { background: var(--dorado); color: var(--negro); }
+
+.cupon-mensaje {
+    font-size: 13px;
+    margin-top: 8px;
+    min-height: 18px;
+}
+
+.cupon-mensaje.exito { color: #27ae60; }
+.cupon-mensaje.error { color: #e74c3c; }
+
+/* Desglose de precios */
+.resumen-desglose {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: var(--gris);
+}
+
+/* Fila del total más grande y en negro */
+.resumen-fila.total {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--negro);
+    padding-top: 16px;
+    border-top: 1px solid var(--gris-claro);
+    margin-top: 4px;
+}
+
+/* Botón de finalizar compra */
+.btn-checkout {
+    display: block;
+    text-align: center;
+    background: var(--negro);
+    color: var(--blanco);
+    padding: 16px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.25s;
+}
+
+.btn-checkout:hover {
+    background: var(--dorado);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201, 169, 110, 0.35);
+}
+
+.resumen-seguridad {
+    font-size: 12px;
+    color: var(--gris);
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* Iconos de métodos de pago */
+.metodos-pago {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.metodo-pago {
+    background: var(--blanco);
+    border: 1px solid var(--gris-claro);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+
+/* ── RESPONSIVE ──────────────────────────────────────
+──────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .carrito-header  { padding: 100px 30px 30px; }
+    .carrito-layout  { padding: 30px; grid-template-columns: 1fr; }
+    .carrito-resumen { position: static; }
+}
+
+@media (max-width: 600px) {
+    .carrito-header { padding: 100px 20px 24px; }
+    .carrito-layout { padding: 20px; }
+
+    /* En móvil reorganizamos la fila del producto */
+    .carrito-item {
+        grid-template-columns: 70px 1fr auto;
+        grid-template-rows: auto auto;
+    }
+
+    .item-imagen { width: 70px; height: 70px; font-size: 32px; }
+    .item-total  { grid-column: 2; font-size: 17px; }
+    .item-cantidad { grid-column: 1 / -1; justify-self: start; }
+    .item-eliminar { grid-row: 1; grid-column: 3; }
+}

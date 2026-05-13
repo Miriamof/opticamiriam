@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta — ÓpticaMiriam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav class="navbar">
+    <a href="index.html" class="navbar-logo">Óptica<span>Miriam</span></a>
+    <ul class="navbar-links">
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="recomendador.html">Recomendador</a></li>
+    </ul>
+    <div class="navbar-acciones">
+        <a href="login.html" class="btn-nav-login">Iniciar sesión</a>
+        <a href="carrito.html" class="btn-nav-carrito">🛒 Carrito</a>
+    </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     CONTENIDO PRINCIPAL
+════════════════════════════════════════════ -->
+<main class="auth-pagina">
+
+    <!-- Columna izquierda: decorativa -->
+    <div class="auth-lateral">
+        <div class="auth-lateral-contenido">
+            <div class="auth-lateral-logo">Óptica<span>Miriam</span></div>
+            <h2 class="auth-lateral-titulo">
+                Únete a nuestra<br><em>comunidad</em>
+            </h2>
+            <p class="auth-lateral-desc">
+                Crea tu cuenta y disfruta de envíos exclusivos,
+                historial de pedidos y acceso a nuestro
+                recomendador personalizado.
+            </p>
+
+            <!-- Beneficios -->
+            <ul class="auth-beneficios">
+                <li>
+                    <span class="beneficio-icono">✦</span>
+                    <span>Acceso al recomendador facial IA</span>
+                </li>
+                <li>
+                    <span class="beneficio-icono">✦</span>
+                    <span>Historial de pedidos siempre disponible</span>
+                </li>
+                <li>
+                    <span class="beneficio-icono">✦</span>
+                    <span>Ofertas exclusivas para miembros</span>
+                </li>
+                <li>
+                    <span class="beneficio-icono">✦</span>
+                    <span>Envío gratuito en tu primer pedido</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Círculo decorativo de fondo -->
+        <div class="auth-deco-circulo"></div>
+    </div>
+
+    <!-- Columna derecha: formulario -->
+    <div class="auth-formulario-wrap">
+        <div class="auth-formulario">
+
+            <div class="auth-cabecera">
+                <h1 class="auth-titulo">Crear cuenta</h1>
+                <p class="auth-subtitulo">
+                    ¿Ya tienes cuenta?
+                    <a href="login.html" class="auth-link">Inicia sesión aquí</a>
+                </p>
+            </div>
+
+            <!-- Mensaje de error (oculto por defecto) -->
+            <div class="auth-mensaje error" id="mensajeError" style="display:none">
+                <span class="mensaje-icono">⚠️</span>
+                <span id="textoError">Error</span>
+            </div>
+
+            <!-- Mensaje de éxito (oculto por defecto) -->
+            <div class="auth-mensaje exito" id="mensajeExito" style="display:none">
+                <span class="mensaje-icono">✅</span>
+                <span id="textoExito">Éxito</span>
+            </div>
+
+            <form id="formRegistro" novalidate>
+
+                <!-- Nombre y apellidos en dos columnas -->
+                <div class="form-fila-doble">
+                    <div class="form-grupo">
+                        <label class="form-label" for="nombre">Nombre *</label>
+                        <input
+                            class="form-input"
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Ej: Miriam"
+                            required
+                        >
+                        <span class="form-error" id="errorNombre"></span>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-label" for="apellidos">Apellidos *</label>
+                        <input
+                            class="form-input"
+                            type="text"
+                            id="apellidos"
+                            name="apellidos"
+                            placeholder="Ej: García López"
+                            required
+                        >
+                        <span class="form-error" id="errorApellidos"></span>
+                    </div>
+                </div>
+
+                <div class="form-grupo">
+                    <label class="form-label" for="email">Email *</label>
+                    <input
+                        class="form-input"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="tu@email.com"
+                        required
+                    >
+                    <span class="form-error" id="errorEmail"></span>
+                </div>
+
+                <div class="form-grupo">
+                    <label class="form-label" for="telefono">Teléfono (opcional)</label>
+                    <input
+                        class="form-input"
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        placeholder="Ej: 612 345 678"
+                    >
+                </div>
+
+                <div class="form-grupo">
+                    <label class="form-label" for="password">Contraseña *</label>
+                    <div class="input-con-icono">
+                        <input
+                            class="form-input"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Mínimo 6 caracteres"
+                            required
+                        >
+                        <!-- Botón para mostrar/ocultar contraseña -->
+                        <button type="button" class="btn-ver-pass" id="btnVerPass" title="Mostrar contraseña">
+                            👁️
+                        </button>
+                    </div>
+                    <!-- Barra de seguridad de la contraseña -->
+                    <div class="pass-seguridad">
+                        <div class="pass-barra">
+                            <div class="pass-barra-relleno" id="barraSeg"></div>
+                        </div>
+                        <span class="pass-texto" id="textoSeg">Escribe una contraseña</span>
+                    </div>
+                    <span class="form-error" id="errorPassword"></span>
+                </div>
+
+                <div class="form-grupo">
+                    <label class="form-label" for="password2">Repite la contraseña *</label>
+                    <div class="input-con-icono">
+                        <input
+                            class="form-input"
+                            type="password"
+                            id="password2"
+                            name="password2"
+                            placeholder="Repite tu contraseña"
+                            required
+                        >
+                        <button type="button" class="btn-ver-pass" id="btnVerPass2" title="Mostrar contraseña">
+                            👁️
+                        </button>
+                    </div>
+                    <span class="form-error" id="errorPassword2"></span>
+                </div>
+
+                <!-- Checkbox de términos -->
+                <div class="form-grupo form-check">
+                    <label class="check-label">
+                        <input type="checkbox" id="terminos" name="terminos">
+                        <span class="check-custom"></span>
+                        Acepto los <a href="#" class="auth-link">términos y condiciones</a>
+                        y la <a href="#" class="auth-link">política de privacidad</a>
+                    </label>
+                    <span class="form-error" id="errorTerminos"></span>
+                </div>
+
+                <button type="submit" class="btn-auth" id="btnRegistrar">
+                    <span class="btn-texto">Crear cuenta</span>
+                    <span class="btn-cargando" style="display:none">Creando cuenta...</span>
+                </button>
+
+            </form>
+
+            <p class="auth-separador">o regístrate con</p>
+
+            <div class="auth-social">
+                <button class="btn-social">
+                    <img src="https://www.google.com/favicon.ico" alt="Google" width="18">
+                    Google
+                </button>
+                <button class="btn-social">
+                    <span>f</span>
+                    Facebook
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT — Validación del formulario
+════════════════════════════════════════════ -->
+<script>
+
+    // ── Mostrar / ocultar contraseña ──────────────────
+    document.getElementById('btnVerPass').addEventListener('click', function() {
+        const input = document.getElementById('password');
+        // Si era password lo ponemos text, y viceversa
+        input.type = input.type === 'password' ? 'text' : 'password';
+        this.textContent = input.type === 'password' ? '👁️' : '🙈';
+    });
+
+    document.getElementById('btnVerPass2').addEventListener('click', function() {
+        const input = document.getElementById('password2');
+        input.type = input.type === 'password' ? 'text' : 'password';
+        this.textContent = input.type === 'password' ? '👁️' : '🙈';
+    });
+
+
+    // ── Barra de seguridad de la contraseña ──────────
+    document.getElementById('password').addEventListener('input', function() {
+        const pass    = this.value;
+        const barra   = document.getElementById('barraSeg');
+        const texto   = document.getElementById('textoSeg');
+
+        let nivel = 0;
+        if (pass.length >= 6)                          nivel++; // Mínimo 6 chars
+        if (pass.match(/[A-Z]/))                       nivel++; // Tiene mayúscula
+        if (pass.match(/[0-9]/))                       nivel++; // Tiene número
+        if (pass.match(/[^A-Za-z0-9]/))                nivel++; // Tiene símbolo
+
+        // Actualizamos la barra visualmente
+        const niveles = [
+            { ancho: '0%',   color: '#eee',    label: 'Escribe una contraseña' },
+            { ancho: '25%',  color: '#e74c3c', label: 'Muy débil' },
+            { ancho: '50%',  color: '#e67e22', label: 'Débil' },
+            { ancho: '75%',  color: '#f1c40f', label: 'Aceptable' },
+            { ancho: '100%', color: '#27ae60', label: 'Segura ✓' },
+        ];
+
+        barra.style.width      = niveles[nivel].ancho;
+        barra.style.background = niveles[nivel].color;
+        texto.textContent      = niveles[nivel].label;
+        texto.style.color      = niveles[nivel].color;
+    });
+
+
+    // ── Validación del formulario ─────────────────────
+    document.getElementById('formRegistro').addEventListener('submit', function(e) {
+        e.preventDefault(); // Evitamos que recargue la página
+
+        // Limpiamos errores anteriores
+        document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+        document.querySelectorAll('.form-input').forEach(el => el.classList.remove('input-error'));
+
+        // Recogemos los valores
+        const nombre    = document.getElementById('nombre').value.trim();
+        const apellidos = document.getElementById('apellidos').value.trim();
+        const email     = document.getElementById('email').value.trim();
+        const password  = document.getElementById('password').value;
+        const password2 = document.getElementById('password2').value;
+        const terminos  = document.getElementById('terminos').checked;
+
+        let hayErrores = false;
+
+        // Función helper para mostrar un error en un campo
+        function mostrarError(idError, idInput, mensaje) {
+            document.getElementById(idError).textContent = mensaje;
+            document.getElementById(idInput).classList.add('input-error');
+            hayErrores = true;
+        }
+
+        // Validaciones
+        if (!nombre)
+            mostrarError('errorNombre', 'nombre', 'El nombre es obligatorio');
+
+        if (!apellidos)
+            mostrarError('errorApellidos', 'apellidos', 'Los apellidos son obligatorios');
+
+        if (!email)
+            mostrarError('errorEmail', 'email', 'El email es obligatorio');
+        else if (!email.includes('@') || !email.includes('.'))
+            mostrarError('errorEmail', 'email', 'Introduce un email válido');
+
+        if (!password)
+            mostrarError('errorPassword', 'password', 'La contraseña es obligatoria');
+        else if (password.length < 6)
+            mostrarError('errorPassword', 'password', 'Mínimo 6 caracteres');
+
+        if (password !== password2)
+            mostrarError('errorPassword2', 'password2', 'Las contraseñas no coinciden');
+
+        if (!terminos) {
+            document.getElementById('errorTerminos').textContent = 'Debes aceptar los términos';
+            hayErrores = true;
+        }
+
+        // Si hay errores, paramos aquí
+        if (hayErrores) return;
+
+        // ── Si todo es correcto: simulamos el envío ───
+        const btnTexto    = document.querySelector('.btn-texto');
+        const btnCargando = document.querySelector('.btn-cargando');
+        btnTexto.style.display    = 'none';
+        btnCargando.style.display = 'inline';
+
+        // En producción, aquí harías un fetch() a registro.php
+        // Por ahora simulamos una espera de 1.5 segundos
+        setTimeout(() => {
+            btnTexto.style.display    = 'inline';
+            btnCargando.style.display = 'none';
+
+            // Mostramos mensaje de éxito
+            const msgExito = document.getElementById('mensajeExito');
+            document.getElementById('textoExito').textContent =
+                '✅ ¡Cuenta creada! Redirigiendo al login...';
+            msgExito.style.display = 'flex';
+
+            // Redirigimos al login después de 2 segundos
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+
+        }, 1500);
+    });
+
+</script>
+
+</body>
+</html>

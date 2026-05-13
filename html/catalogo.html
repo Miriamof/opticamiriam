@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo — ÓpticaMiriam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav class="navbar">
+    <a href="index.html" class="navbar-logo">Óptica<span>Miriam</span></a>
+    <ul class="navbar-links">
+        <li><a href="catalogo.html" style="color: var(--negro)">Catálogo</a></li>
+        <li><a href="recomendador.html">Recomendador</a></li>
+        <li><a href="index.html#categorias">Categorías</a></li>
+    </ul>
+    <div class="navbar-acciones">
+        <a href="login.html" class="btn-nav-login">Iniciar sesión</a>
+        <a href="carrito.html" class="btn-nav-carrito">🛒 Carrito</a>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     CABECERA DEL CATÁLOGO
+════════════════════════════════════════════ -->
+<header class="catalogo-header">
+    <div class="catalogo-header-texto">
+        <span class="hero-etiqueta">✦ Toda la colección</span>
+        <h1 class="catalogo-titulo">Nuestro <em>catálogo</em></h1>
+        <p class="catalogo-subtitulo">
+            Encuentra las gafas perfectas entre más de 200 modelos.
+            Usa los filtros para afinar tu búsqueda.
+        </p>
+    </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     CONTENIDO PRINCIPAL: filtros + productos
+════════════════════════════════════════════ -->
+<div class="catalogo-layout">
+
+    <!-- ── SIDEBAR DE FILTROS ── -->
+    <aside class="filtros-sidebar">
+
+        <div class="filtros-cabecera">
+            <h2 class="filtros-titulo">Filtros</h2>
+            <!-- Botón para limpiar todos los filtros -->
+            <button class="btn-limpiar" id="btnLimpiar">Limpiar todo</button>
+        </div>
+
+        <!-- Buscador por nombre -->
+        <div class="filtro-grupo">
+            <label class="filtro-label">🔍 Buscar</label>
+            <div class="buscador-wrap">
+                <input
+                    type="text"
+                    class="buscador-input"
+                    id="buscador"
+                    placeholder="Ej: Ray-Ban, Oakley..."
+                >
+            </div>
+        </div>
+
+        <!-- Filtro por categoría -->
+        <div class="filtro-grupo">
+            <label class="filtro-label">Categoría</label>
+            <div class="filtro-opciones" id="filtroCategoria">
+                <label class="filtro-check activo">
+                    <input type="radio" name="categoria" value="todas" checked>
+                    <span class="check-pill">Todas</span>
+                </label>
+                <label class="filtro-check">
+                    <input type="radio" name="categoria" value="sol">
+                    <span class="check-pill">☀️ Sol</span>
+                </label>
+                <label class="filtro-check">
+                    <input type="radio" name="categoria" value="graduadas">
+                    <span class="check-pill">👓 Graduadas</span>
+                </label>
+                <label class="filtro-check">
+                    <input type="radio" name="categoria" value="deportivas">
+                    <span class="check-pill">🏃 Deportivas</span>
+                </label>
+                <label class="filtro-check">
+                    <input type="radio" name="categoria" value="infantiles">
+                    <span class="check-pill">🧒 Infantiles</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Filtro por precio -->
+        <div class="filtro-grupo">
+            <label class="filtro-label">
+                Precio máximo:
+                <strong id="valorPrecio">250 €</strong>
+            </label>
+            <input
+                type="range"
+                class="rango-precio"
+                id="filtroPrecio"
+                min="0"
+                max="250"
+                value="250"
+                step="5"
+            >
+            <div class="rango-etiquetas">
+                <span>0 €</span>
+                <span>250 €</span>
+            </div>
+        </div>
+
+        <!-- Filtro por material -->
+        <div class="filtro-grupo">
+            <label class="filtro-label">Material</label>
+            <div class="filtro-checks" id="filtroMaterial">
+                <label class="filtro-checkbox">
+                    <input type="checkbox" value="acetato" checked>
+                    <span class="checkbox-custom"></span>
+                    Acetato
+                </label>
+                <label class="filtro-checkbox">
+                    <input type="checkbox" value="metal" checked>
+                    <span class="checkbox-custom"></span>
+                    Metal
+                </label>
+                <label class="filtro-checkbox">
+                    <input type="checkbox" value="titanio" checked>
+                    <span class="checkbox-custom"></span>
+                    Titanio
+                </label>
+                <label class="filtro-checkbox">
+                    <input type="checkbox" value="madera" checked>
+                    <span class="checkbox-custom"></span>
+                    Madera
+                </label>
+                <label class="filtro-checkbox">
+                    <input type="checkbox" value="plastico" checked>
+                    <span class="checkbox-custom"></span>
+                    Plástico
+                </label>
+            </div>
+        </div>
+
+        <!-- Banner recomendador dentro del sidebar -->
+        <div class="filtros-banner">
+            <div class="filtros-banner-icono">✨</div>
+            <p class="filtros-banner-texto">
+                ¿No sabes qué modelo elegir?
+            </p>
+            <a href="recomendador.html" class="filtros-banner-btn">
+                Usar recomendador
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- ── ZONA DE PRODUCTOS ── -->
+    <main class="catalogo-main">
+
+        <!-- Barra superior: resultados + ordenación -->
+        <div class="catalogo-topbar">
+            <p class="resultados-texto">
+                Mostrando <strong id="numResultados">8</strong> productos
+            </p>
+            <div class="ordenar-wrap">
+                <label class="filtro-label" style="margin:0">Ordenar por:</label>
+                <select class="ordenar-select" id="ordenar">
+                    <option value="defecto">Destacados</option>
+                    <option value="precio-asc">Precio: menor a mayor</option>
+                    <option value="precio-desc">Precio: mayor a menor</option>
+                    <option value="nombre">Nombre A-Z</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Grid de productos -->
+        <div class="productos-grid" id="productosGrid">
+            <!-- Los productos se renderizan con JavaScript -->
+        </div>
+
+        <!-- Mensaje cuando no hay resultados -->
+        <div class="sin-resultados" id="sinResultados" style="display:none">
+            <div class="sin-resultados-icono">🔍</div>
+            <h3>No encontramos productos</h3>
+            <p>Prueba a cambiar los filtros o el término de búsqueda</p>
+            <button class="btn-primario" onclick="limpiarFiltros()">
+                Limpiar filtros
+            </button>
+        </div>
+
+    </main>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer id="contacto">
+    <div class="footer-grid">
+        <div class="footer-marca">
+            <div class="footer-logo">Óptica<span>Miriam</span></div>
+            <p class="footer-desc">Tu óptica de confianza online desde 2025.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Tienda</h4>
+            <ul>
+                <li><a href="catalogo.html">Catálogo completo</a></li>
+                <li><a href="recomendador.html">Recomendador</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Mi cuenta</h4>
+            <ul>
+                <li><a href="login.html">Iniciar sesión</a></li>
+                <li><a href="registro.html">Registrarse</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Ayuda</h4>
+            <ul>
+                <li><a href="#">Envíos</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 ÓpticaMiriam. Todos los derechos reservados.</p>
+        <p>Hecho con ❤️ como proyecto final de grado</p>
+    </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+
+// ── DATOS DE PRODUCTOS (simulando la BD) ──────────────
+// Cuando conectes con PHP, estos vendrán de la base de datos.
+// La estructura es exactamente igual que las filas de MySQL.
+const productos = [
+    {
+        id: 1, nombre: 'Ray-Ban Aviator Clásica',
+        precio: 129.99, precio_oferta: null,
+        categoria: 'sol', material: 'metal',
+        genero: 'unisex', destacado: true,
+        emoji: '🕶️',
+        descripcion: 'Montura aviador atemporal, ideal para todo tipo de ocasiones.'
+    },
+    {
+        id: 2, nombre: 'Oakley Holbrook',
+        precio: 149.99, precio_oferta: 119.99,
+        categoria: 'sol', material: 'acetato',
+        genero: 'hombre', destacado: true,
+        emoji: '😎',
+        descripcion: 'Montura cuadrada de acetato con un toque deportivo y urbano.'
+    },
+    {
+        id: 3, nombre: 'Vogue VO5051S',
+        precio: 89.99, precio_oferta: null,
+        categoria: 'graduadas', material: 'acetato',
+        genero: 'mujer', destacado: true,
+        emoji: '👓',
+        descripcion: 'Montura cat-eye elegante, perfecta para looks femeninos.'
+    },
+    {
+        id: 4, nombre: 'Carrera 1001/S',
+        precio: 99.99, precio_oferta: null,
+        categoria: 'sol', material: 'metal',
+        genero: 'unisex', destacado: false,
+        emoji: '🕶️',
+        descripcion: 'Montura rectangular minimalista para uso diario.'
+    },
+    {
+        id: 5, nombre: 'Persol PO3019S',
+        precio: 179.99, precio_oferta: null,
+        categoria: 'sol', material: 'acetato',
+        genero: 'hombre', destacado: true,
+        emoji: '🕶️',
+        descripcion: 'Montura redonda clásica italiana de alta calidad.'
+    },
+    {
+        id: 6, nombre: 'Silhouette Momentum',
+        precio: 219.99, precio_oferta: 189.99,
+        categoria: 'graduadas', material: 'titanio',
+        genero: 'unisex', destacado: false,
+        emoji: '👓',
+        descripcion: 'Montura sin aro ultraligera de titanio, máxima comodidad.'
+    },
+    {
+        id: 7, nombre: 'Guess GU7611',
+        precio: 79.99, precio_oferta: null,
+        categoria: 'sol', material: 'metal',
+        genero: 'mujer', destacado: false,
+        emoji: '🕶️',
+        descripcion: 'Montura hexagonal moderna con detalles decorativos.'
+    },
+    {
+        id: 8, nombre: 'Nike Vortex',
+        precio: 109.99, precio_oferta: null,
+        categoria: 'deportivas', material: 'plastico',
+        genero: 'unisex', destacado: false,
+        emoji: '🏃',
+        descripcion: 'Gafa deportiva envolvente con protección UV total.'
+    },
+    {
+        id: 9, nombre: 'Tomato Kids TF001',
+        precio: 59.99, precio_oferta: null,
+        categoria: 'infantiles', material: 'plastico',
+        genero: 'unisex', destacado: false,
+        emoji: '🧒',
+        descripcion: 'Montura infantil flexible y resistente a los golpes.'
+    },
+    {
+        id: 10, nombre: 'Lindberg Air Titanium',
+        precio: 245.00, precio_oferta: null,
+        categoria: 'graduadas', material: 'titanio',
+        genero: 'unisex', destacado: false,
+        emoji: '👓',
+        descripcion: 'La montura de titanio más ligera del mundo.'
+    },
+];
+
+
+// ── FUNCIÓN PRINCIPAL: renderizar productos ───────────
+// Esta función lee los filtros activos y muestra solo
+// los productos que los cumplen.
+function renderizarProductos() {
+
+    // 1. Recogemos los valores de todos los filtros
+    const busqueda  = document.getElementById('buscador').value.toLowerCase().trim();
+    const categoria = document.querySelector('input[name="categoria"]:checked').value;
+    const precioMax = parseInt(document.getElementById('filtroPrecio').value);
+    const orden     = document.getElementById('ordenar').value;
+
+    // Materiales marcados (puede haber varios)
+    const materialesMarcados = Array.from(
+        document.querySelectorAll('#filtroMaterial input:checked')
+    ).map(cb => cb.value);
+
+    // 2. Filtramos el array de productos
+    let resultado = productos.filter(p => {
+
+        // Filtro de búsqueda: el nombre contiene el texto buscado?
+        if (busqueda && !p.nombre.toLowerCase().includes(busqueda)) return false;
+
+        // Filtro de categoría
+        if (categoria !== 'todas' && p.categoria !== categoria) return false;
+
+        // Filtro de precio: usamos precio_oferta si existe
+        const precioFinal = p.precio_oferta ?? p.precio;
+        if (precioFinal > precioMax) return false;
+
+        // Filtro de material
+        if (!materialesMarcados.includes(p.material)) return false;
+
+        return true; // Si pasa todos los filtros, lo incluimos
+    });
+
+    // 3. Ordenamos según la selección
+    resultado.sort((a, b) => {
+        const precioA = a.precio_oferta ?? a.precio;
+        const precioB = b.precio_oferta ?? b.precio;
+
+        if (orden === 'precio-asc')  return precioA - precioB;
+        if (orden === 'precio-desc') return precioB - precioA;
+        if (orden === 'nombre')      return a.nombre.localeCompare(b.nombre);
+        return 0; // 'defecto': mantenemos el orden original
+    });
+
+    // 4. Actualizamos el contador de resultados
+    document.getElementById('numResultados').textContent = resultado.length;
+
+    // 5. Mostramos u ocultamos el mensaje de "sin resultados"
+    const grid         = document.getElementById('productosGrid');
+    const sinResultados = document.getElementById('sinResultados');
+
+    if (resultado.length === 0) {
+        grid.style.display          = 'none';
+        sinResultados.style.display = 'flex';
+        return;
+    }
+
+    grid.style.display          = 'grid';
+    sinResultados.style.display = 'none';
+
+    // 6. Generamos el HTML de las tarjetas
+    // innerHTML construye todas las tarjetas de una vez (más rápido)
+    grid.innerHTML = resultado.map(p => {
+        const precioFinal  = p.precio_oferta ?? p.precio;
+        const tieneOferta  = p.precio_oferta !== null;
+
+        return `
+        <div class="producto-card animar" onclick="verProducto(${p.id})">
+
+            <div class="producto-imagen">
+                ${p.emoji}
+                ${tieneOferta ? '<span class="producto-badge-oferta">OFERTA</span>' : ''}
+                ${p.destacado ? '<span class="producto-badge-top">⭐ TOP</span>' : ''}
+            </div>
+
+            <div class="producto-info">
+                <div class="producto-cat">${categoriaNombre(p.categoria)}</div>
+                <div class="producto-nombre">${p.nombre}</div>
+                <div class="producto-material">Material: ${p.material}</div>
+
+                <div class="producto-pie">
+                    <div>
+                        <span class="producto-precio">
+                            ${precioFinal.toFixed(2).replace('.', ',')} €
+                        </span>
+                        ${tieneOferta
+                            ? `<span class="producto-precio-antes">
+                                ${p.precio.toFixed(2).replace('.', ',')} €
+                               </span>`
+                            : ''
+                        }
+                    </div>
+                    <button
+                        class="btn-anadir"
+                        title="Añadir al carrito"
+                        onclick="anadirCarrito(event, ${p.id})"
+                    >+</button>
+                </div>
+            </div>
+
+        </div>
+        `;
+    }).join(''); // join('') une todos los strings sin separador
+
+    // Activamos las animaciones de entrada
+    setTimeout(() => {
+        document.querySelectorAll('.animar').forEach(el => el.classList.add('visible'));
+    }, 50);
+}
+
+
+// ── FUNCIONES AUXILIARES ──────────────────────────────
+
+// Convierte el valor interno a un nombre bonito
+function categoriaNombre(cat) {
+    const nombres = {
+        sol:        '☀️ Gafas de Sol',
+        graduadas:  '👓 Graduadas',
+        deportivas: '🏃 Deportivas',
+        infantiles: '🧒 Infantiles'
+    };
+    return nombres[cat] || cat;
+}
+
+// Navega a la ficha del producto
+function verProducto(id) {
+    window.location.href = `producto.html?id=${id}`;
+}
+
+// Añade al carrito con animación
+function anadirCarrito(event, id) {
+    event.stopPropagation(); // Evita que abra la ficha del producto
+    const btn = event.target;
+    btn.textContent         = '✓';
+    btn.style.background    = '#27ae60';
+    setTimeout(() => {
+        btn.textContent      = '+';
+        btn.style.background = '';
+    }, 1200);
+}
+
+// Limpia todos los filtros
+function limpiarFiltros() {
+    document.getElementById('buscador').value       = '';
+    document.getElementById('filtroPrecio').value   = 250;
+    document.getElementById('valorPrecio').textContent = '250 €';
+    document.querySelector('input[name="categoria"][value="todas"]').checked = true;
+    document.querySelectorAll('#filtroMaterial input').forEach(cb => cb.checked = true);
+    renderizarProductos();
+}
+
+
+// ── EVENTOS: escuchamos cambios en los filtros ────────
+// Cada vez que el usuario cambia algo, volvemos a renderizar
+
+document.getElementById('buscador').addEventListener('input', renderizarProductos);
+document.getElementById('ordenar').addEventListener('change', renderizarProductos);
+document.getElementById('btnLimpiar').addEventListener('click', limpiarFiltros);
+
+// Filtro de precio: actualizamos el número en tiempo real
+document.getElementById('filtroPrecio').addEventListener('input', function() {
+    document.getElementById('valorPrecio').textContent = this.value + ' €';
+    renderizarProductos();
+});
+
+// Filtros de categoría y material
+document.getElementById('filtroCategoria').addEventListener('change', renderizarProductos);
+document.getElementById('filtroMaterial').addEventListener('change', renderizarProductos);
+
+// Estilo activo en los radio buttons de categoría
+document.querySelectorAll('input[name="categoria"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        // Quitamos "activo" de todos
+        document.querySelectorAll('.filtro-check').forEach(l => l.classList.remove('activo'));
+        // Se lo ponemos al padre del radio seleccionado
+        this.closest('.filtro-check').classList.add('activo');
+    });
+});
+
+
+// ── ARRANQUE: renderizamos al cargar la página ────────
+renderizarProductos();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Admin ÓpticaMiriam</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="sidebar-logo">Óptica<span>Miriam</span></div>
+    <div class="sidebar-menu">
+        <a href="index.html">🏠 Inicio</a>
+        <a href="productos.html" class="activo">👓 Productos</a>
+        <a href="pedidos.html">📦 Pedidos</a>
+        <hr class="sidebar-sep">
+        <a href="../index.html">🌐 Ver tienda</a>
+        <a href="../login.html" class="danger">🚪 Cerrar sesión</a>
+    </div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="contenido">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px">
+        <h1 class="page-titulo" style="margin:0">Gestión de productos</h1>
+        <button class="btn-primario" onclick="abrirModal()">+ Añadir producto</button>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filtros">
+        <input type="text" id="buscador" placeholder="🔍 Buscar producto..." oninput="mostrarProductos()">
+        <select id="filtroCategoria" onchange="mostrarProductos()">
+            <option value="todas">Todas las categorías</option>
+            <option value="sol">Gafas de Sol</option>
+            <option value="graduadas">Graduadas</option>
+            <option value="deportivas">Deportivas</option>
+            <option value="infantiles">Infantiles</option>
+        </select>
+    </div>
+
+    <!-- Tabla -->
+    <div class="tabla-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaProductos"></tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<!-- MODAL AÑADIR / EDITAR -->
+<div class="modal-fondo" id="modalFormulario">
+    <div class="modal">
+        <div class="modal-head">
+            <h2 id="modalTitulo">Añadir producto</h2>
+            <button class="modal-cerrar" onclick="cerrarModal()">✕</button>
+        </div>
+        <div class="modal-body">
+
+            <div id="mensajeExito" class="mensaje-exito" style="display:none">
+                ✅ Producto guardado correctamente
+            </div>
+
+            <div class="form-fila">
+                <div class="form-grupo">
+                    <label class="form-label">Nombre *</label>
+                    <input class="form-input" type="text" id="prodNombre">
+                    <span class="form-error" id="errorNombre"></span>
+                </div>
+                <div class="form-grupo">
+                    <label class="form-label">Categoría</label>
+                    <select class="form-input" id="prodCategoria">
+                        <option value="sol">Gafas de Sol</option>
+                        <option value="graduadas">Graduadas</option>
+                        <option value="deportivas">Deportivas</option>
+                        <option value="infantiles">Infantiles</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grupo">
+                <label class="form-label">Descripción</label>
+                <textarea class="form-input" id="prodDescripcion" rows="3"></textarea>
+            </div>
+
+            <div class="form-fila">
+                <div class="form-grupo">
+                    <label class="form-label">Precio (€) *</label>
+                    <input class="form-input" type="number" id="prodPrecio" step="0.01" min="0">
+                    <span class="form-error" id="errorPrecio"></span>
+                </div>
+                <div class="form-grupo">
+                    <label class="form-label">Precio oferta (€)</label>
+                    <input class="form-input" type="number" id="prodOferta" step="0.01" min="0">
+                </div>
+            </div>
+
+            <div class="form-fila">
+                <div class="form-grupo">
+                    <label class="form-label">Stock</label>
+                    <input class="form-input" type="number" id="prodStock" min="0" value="0">
+                </div>
+                <div class="form-grupo">
+                    <label class="form-label">Material</label>
+                    <select class="form-input" id="prodMaterial">
+                        <option value="acetato">Acetato</option>
+                        <option value="metal">Metal</option>
+                        <option value="titanio">Titanio</option>
+                        <option value="plastico">Plástico</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-botones">
+                <button class="btn-primario" onclick="guardarProducto()">Guardar</button>
+                <button class="btn-secundario" onclick="cerrarModal()">Cancelar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL CONFIRMAR ELIMINAR -->
+<div class="modal-fondo" id="modalEliminar">
+    <div class="modal" style="max-width:400px">
+        <div class="modal-head">
+            <h2>⚠️ Eliminar producto</h2>
+            <button class="modal-cerrar" onclick="cerrarEliminar()">✕</button>
+        </div>
+        <div class="modal-body">
+            <p style="margin-bottom:20px; color:#666">
+                ¿Seguro que quieres eliminar <strong id="nombreEliminar"></strong>?
+            </p>
+            <div class="form-botones">
+                <button class="btn-eliminar" onclick="confirmarEliminar()">Sí, eliminar</button>
+                <button class="btn-secundario" onclick="cerrarEliminar()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+// Lista de productos de ejemplo
+var productos = [
+    { id: 1, nombre: 'Ray-Ban Aviator',    categoria: 'sol',       precio: 129.99, oferta: null,   stock: 15 },
+    { id: 2, nombre: 'Oakley Holbrook',    categoria: 'sol',       precio: 149.99, oferta: 119.99, stock: 8  },
+    { id: 3, nombre: 'Vogue VO5051S',      categoria: 'graduadas', precio: 89.99,  oferta: null,   stock: 20 },
+    { id: 4, nombre: 'Carrera 1001/S',     categoria: 'sol',       precio: 99.99,  oferta: null,   stock: 12 },
+    { id: 5, nombre: 'Persol PO3019S',     categoria: 'sol',       precio: 179.99, oferta: null,   stock: 5  },
+    { id: 6, nombre: 'Silhouette Momentum',categoria: 'graduadas', precio: 219.99, oferta: 189.99, stock: 3  },
+    { id: 7, nombre: 'Guess GU7611',       categoria: 'sol',       precio: 79.99,  oferta: null,   stock: 18 },
+    { id: 8, nombre: 'Nike Vortex',        categoria: 'deportivas',precio: 109.99, oferta: null,   stock: 10 },
+];
+
+var idEditando  = null;
+var idEliminar  = null;
+
+var catNombres = {
+    sol: 'Gafas de Sol', graduadas: 'Graduadas',
+    deportivas: 'Deportivas', infantiles: 'Infantiles'
+};
+
+
+// Mostrar la tabla con los productos
+function mostrarProductos() {
+    var busqueda  = document.getElementById('buscador').value.toLowerCase();
+    var categoria = document.getElementById('filtroCategoria').value;
+    var html = '';
+
+    for (var i = 0; i < productos.length; i++) {
+        var p = productos[i];
+
+        // Aplicamos los filtros
+        if (categoria !== 'todas' && p.categoria !== categoria) continue;
+        if (busqueda !== '' && p.nombre.toLowerCase().indexOf(busqueda) === -1) continue;
+
+        // Stock con color
+        var stockHtml = p.stock;
+        if (p.stock === 0)      stockHtml = '<span class="stock-agotado">Agotado</span>';
+        else if (p.stock <= 5)  stockHtml = '<span class="stock-bajo">⚠️ ' + p.stock + '</span>';
+        else                    stockHtml = '<span class="stock-ok">' + p.stock + '</span>';
+
+        // Precio con oferta
+        var precioHtml = p.precio.toFixed(2) + ' €';
+        if (p.oferta) {
+            precioHtml += ' <span style="color:#e74c3c;font-size:12px;text-decoration:line-through">' + p.oferta.toFixed(2) + ' €</span>';
+        }
+
+        html += '<tr>';
+        html += '<td style="color:#999">#' + p.id + '</td>';
+        html += '<td><strong>' + p.nombre + '</strong></td>';
+        html += '<td>' + catNombres[p.categoria] + '</td>';
+        html += '<td>' + precioHtml + '</td>';
+        html += '<td>' + stockHtml + '</td>';
+        html += '<td>';
+        html += '<button class="btn-editar" onclick="editarProducto(' + p.id + ')">✏️ Editar</button>';
+        html += '<button class="btn-eliminar" onclick="pedirEliminar(' + p.id + ')">🗑️ Eliminar</button>';
+        html += '</td>';
+        html += '</tr>';
+    }
+
+    if (html === '') {
+        html = '<tr><td colspan="6" style="text-align:center;padding:30px;color:#999">No se encontraron productos</td></tr>';
+    }
+
+    document.getElementById('tablaProductos').innerHTML = html;
+}
+
+
+// Abrir modal vacío para añadir
+function abrirModal() {
+    idEditando = null;
+    document.getElementById('modalTitulo').textContent = 'Añadir producto';
+    document.getElementById('prodNombre').value      = '';
+    document.getElementById('prodCategoria').value   = 'sol';
+    document.getElementById('prodDescripcion').value = '';
+    document.getElementById('prodPrecio').value      = '';
+    document.getElementById('prodOferta').value      = '';
+    document.getElementById('prodStock').value       = '0';
+    document.getElementById('prodMaterial').value    = 'acetato';
+    document.getElementById('errorNombre').textContent = '';
+    document.getElementById('errorPrecio').textContent = '';
+    document.getElementById('mensajeExito').style.display = 'none';
+    document.getElementById('modalFormulario').classList.add('abierto');
+}
+
+
+// Abrir modal con datos del producto a editar
+function editarProducto(id) {
+    var p = null;
+    for (var i = 0; i < productos.length; i++) {
+        if (productos[i].id === id) { p = productos[i]; break; }
+    }
+    if (!p) return;
+
+    idEditando = id;
+    document.getElementById('modalTitulo').textContent  = 'Editar producto';
+    document.getElementById('prodNombre').value         = p.nombre;
+    document.getElementById('prodCategoria').value      = p.categoria;
+    document.getElementById('prodDescripcion').value    = p.descripcion || '';
+    document.getElementById('prodPrecio').value         = p.precio;
+    document.getElementById('prodOferta').value         = p.oferta || '';
+    document.getElementById('prodStock').value          = p.stock;
+    document.getElementById('prodMaterial').value       = p.material || 'metal';
+    document.getElementById('errorNombre').textContent  = '';
+    document.getElementById('errorPrecio').textContent  = '';
+    document.getElementById('mensajeExito').style.display = 'none';
+    document.getElementById('modalFormulario').classList.add('abierto');
+}
+
+
+function cerrarModal() {
+    document.getElementById('modalFormulario').classList.remove('abierto');
+    idEditando = null;
+}
+
+
+// Guardar producto (nuevo o editado)
+function guardarProducto() {
+    var nombre = document.getElementById('prodNombre').value.trim();
+    var precio = parseFloat(document.getElementById('prodPrecio').value);
+    var hayError = false;
+
+    document.getElementById('errorNombre').textContent = '';
+    document.getElementById('errorPrecio').textContent = '';
+
+    if (nombre === '') {
+        document.getElementById('errorNombre').textContent = 'El nombre es obligatorio';
+        hayError = true;
+    }
+    if (!precio || precio <= 0) {
+        document.getElementById('errorPrecio').textContent = 'Introduce un precio válido';
+        hayError = true;
+    }
+    if (hayError) return;
+
+    var oferta = document.getElementById('prodOferta').value;
+    var datos = {
+        nombre:      nombre,
+        categoria:   document.getElementById('prodCategoria').value,
+        descripcion: document.getElementById('prodDescripcion').value,
+        precio:      precio,
+        oferta:      oferta ? parseFloat(oferta) : null,
+        stock:       parseInt(document.getElementById('prodStock').value) || 0,
+        material:    document.getElementById('prodMaterial').value,
+    };
+
+    if (idEditando !== null) {
+        // Editar producto existente
+        for (var i = 0; i < productos.length; i++) {
+            if (productos[i].id === idEditando) {
+                productos[i].nombre    = datos.nombre;
+                productos[i].categoria = datos.categoria;
+                productos[i].precio    = datos.precio;
+                productos[i].oferta    = datos.oferta;
+                productos[i].stock     = datos.stock;
+                productos[i].material  = datos.material;
+                break;
+            }
+        }
+    } else {
+        // Nuevo producto
+        var nuevoId = productos.length + 1;
+        datos.id = nuevoId;
+        productos.push(datos);
+    }
+
+    document.getElementById('mensajeExito').style.display = 'block';
+    setTimeout(function() {
+        cerrarModal();
+        mostrarProductos();
+    }, 1000);
+}
+
+
+// Pedir confirmación antes de eliminar
+function pedirEliminar(id) {
+    idEliminar = id;
+    var p = null;
+    for (var i = 0; i < productos.length; i++) {
+        if (productos[i].id === id) { p = productos[i]; break; }
+    }
+    document.getElementById('nombreEliminar').textContent = p ? p.nombre : '';
+    document.getElementById('modalEliminar').classList.add('abierto');
+}
+
+function cerrarEliminar() {
+    document.getElementById('modalEliminar').classList.remove('abierto');
+    idEliminar = null;
+}
+
+function confirmarEliminar() {
+    productos = productos.filter(function(p) { return p.id !== idEliminar; });
+    cerrarEliminar();
+    mostrarProductos();
+}
+
+
+// Cerrar modales con Escape
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        cerrarModal();
+        cerrarEliminar();
+    }
+});
+
+
+// Cargar tabla al abrir la página
+mostrarProductos();
+
+</script>
+
+</body>
+</html>

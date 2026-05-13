@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta — ÓpticaMiriam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/cuenta.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav class="navbar">
+    <a href="index.html" class="navbar-logo">Óptica<span>Miriam</span></a>
+    <ul class="navbar-links">
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="recomendador.html">Recomendador</a></li>
+    </ul>
+    <div class="navbar-acciones">
+        <a href="login.html" class="btn-nav-login">Cerrar sesión</a>
+        <a href="carrito.html" class="btn-nav-carrito">🛒 Carrito</a>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     LAYOUT PRINCIPAL
+════════════════════════════════════════════ -->
+<div class="cuenta-layout">
+
+    <!-- ── SIDEBAR IZQUIERDO ── -->
+    <aside class="cuenta-sidebar">
+
+        <!-- Avatar y nombre -->
+        <div class="cuenta-perfil">
+            <div class="cuenta-avatar" id="cuentaAvatar">M</div>
+            <div class="cuenta-nombre" id="cuentaNombre">Miriam García</div>
+            <div class="cuenta-email" id="cuentaEmail">miriam@email.com</div>
+        </div>
+
+        <!-- Menú de navegación -->
+        <nav class="cuenta-menu">
+            <a href="#" class="menu-item activo" data-seccion="perfil">
+                <span class="menu-icono">👤</span> Mi perfil
+            </a>
+            <a href="mis-pedidos.html" class="menu-item">
+                <span class="menu-icono">📦</span> Mis pedidos
+            </a>
+            <a href="#" class="menu-item" data-seccion="direcciones">
+                <span class="menu-icono">📍</span> Mis direcciones
+            </a>
+            <a href="#" class="menu-item" data-seccion="seguridad">
+                <span class="menu-icono">🔒</span> Seguridad
+            </a>
+            <a href="recomendador.html" class="menu-item">
+                <span class="menu-icono">✨</span> Recomendador
+            </a>
+            <hr class="menu-separador">
+            <a href="login.html" class="menu-item peligro">
+                <span class="menu-icono">🚪</span> Cerrar sesión
+            </a>
+        </nav>
+
+    </aside>
+
+    <!-- ── CONTENIDO PRINCIPAL ── -->
+    <main class="cuenta-contenido">
+
+        <!-- ── SECCIÓN: MI PERFIL ── -->
+        <section class="cuenta-seccion activa" id="seccion-perfil">
+
+            <div class="seccion-cabecera-cuenta">
+                <div>
+                    <h1 class="seccion-titulo-cuenta">Mi perfil</h1>
+                    <p class="seccion-subtitulo">Gestiona tu información personal</p>
+                </div>
+                <button class="btn-editar" id="btnEditar" onclick="toggleEditar()">
+                    ✏️ Editar
+                </button>
+            </div>
+
+            <!-- Mensaje de éxito al guardar -->
+            <div class="cuenta-mensaje exito" id="mensajeGuardado" style="display:none">
+                ✅ Cambios guardados correctamente
+            </div>
+
+            <form id="formPerfil" class="perfil-form">
+
+                <div class="form-fila-doble">
+                    <div class="form-grupo">
+                        <label class="form-label">Nombre</label>
+                        <input class="form-input" type="text" id="inputNombre"
+                               value="Miriam" disabled>
+                    </div>
+                    <div class="form-grupo">
+                        <label class="form-label">Apellidos</label>
+                        <input class="form-input" type="text" id="inputApellidos"
+                               value="García López" disabled>
+                    </div>
+                </div>
+
+                <div class="form-grupo">
+                    <label class="form-label">Email</label>
+                    <input class="form-input" type="email" id="inputEmail"
+                           value="miriam@email.com" disabled>
+                </div>
+
+                <div class="form-grupo">
+                    <label class="form-label">Teléfono</label>
+                    <input class="form-input" type="tel" id="inputTelefono"
+                           value="612 345 678" disabled>
+                </div>
+
+                <!-- Botones guardar/cancelar (ocultos hasta editar) -->
+                <div class="form-botones" id="formBotones" style="display:none">
+                    <button type="button" class="btn-guardar" onclick="guardarPerfil()">
+                        Guardar cambios
+                    </button>
+                    <button type="button" class="btn-cancelar-edit" onclick="cancelarEdicion()">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Estadísticas rápidas -->
+            <div class="perfil-stats">
+                <div class="perfil-stat">
+                    <div class="stat-num">3</div>
+                    <div class="stat-lab">Pedidos realizados</div>
+                </div>
+                <div class="perfil-stat">
+                    <div class="stat-num">2</div>
+                    <div class="stat-lab">Reseñas escritas</div>
+                </div>
+                <div class="perfil-stat">
+                    <div class="stat-num">5</div>
+                    <div class="stat-lab">Productos favoritos</div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ── SECCIÓN: DIRECCIONES ── -->
+        <section class="cuenta-seccion" id="seccion-direcciones">
+
+            <div class="seccion-cabecera-cuenta">
+                <div>
+                    <h1 class="seccion-titulo-cuenta">Mis direcciones</h1>
+                    <p class="seccion-subtitulo">Direcciones de envío guardadas</p>
+                </div>
+                <button class="btn-editar">+ Añadir dirección</button>
+            </div>
+
+            <div class="direcciones-grid">
+
+                <div class="direccion-card principal">
+                    <div class="dir-badge">Principal</div>
+                    <div class="dir-nombre">Miriam García López</div>
+                    <div class="dir-texto">
+                        Calle Mayor 15, 2ºA<br>
+                        28001 Madrid<br>
+                        España
+                    </div>
+                    <div class="dir-acciones">
+                        <button class="dir-btn">✏️ Editar</button>
+                    </div>
+                </div>
+
+                <div class="direccion-card">
+                    <div class="dir-nombre">Casa de los padres</div>
+                    <div class="dir-texto">
+                        Avenida del Parque 8<br>
+                        46001 Valencia<br>
+                        España
+                    </div>
+                    <div class="dir-acciones">
+                        <button class="dir-btn">✏️ Editar</button>
+                        <button class="dir-btn peligro">🗑️ Eliminar</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta para añadir nueva dirección -->
+                <div class="direccion-card nueva">
+                    <div class="nueva-icono">+</div>
+                    <div class="nueva-texto">Añadir nueva dirección</div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ── SECCIÓN: SEGURIDAD ── -->
+        <section class="cuenta-seccion" id="seccion-seguridad">
+
+            <div class="seccion-cabecera-cuenta">
+                <div>
+                    <h1 class="seccion-titulo-cuenta">Seguridad</h1>
+                    <p class="seccion-subtitulo">Cambia tu contraseña</p>
+                </div>
+            </div>
+
+            <form class="perfil-form" id="formSeguridad">
+
+                <div class="form-grupo">
+                    <label class="form-label">Contraseña actual</label>
+                    <input class="form-input" type="password"
+                           id="passActual" placeholder="Tu contraseña actual">
+                </div>
+
+                <div class="form-grupo">
+                    <label class="form-label">Nueva contraseña</label>
+                    <input class="form-input" type="password"
+                           id="passNueva" placeholder="Mínimo 6 caracteres">
+                </div>
+
+                <div class="form-grupo">
+                    <label class="form-label">Repetir nueva contraseña</label>
+                    <input class="form-input" type="password"
+                           id="passRepetir" placeholder="Repite la nueva contraseña">
+                </div>
+
+                <div class="form-botones" style="display:flex">
+                    <button type="button" class="btn-guardar" onclick="cambiarPassword()">
+                        Cambiar contraseña
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Zona de peligro -->
+            <div class="zona-peligro">
+                <h3 class="peligro-titulo">⚠️ Zona de peligro</h3>
+                <p class="peligro-desc">
+                    Si eliminas tu cuenta perderás todos tus pedidos,
+                    reseñas y datos guardados. Esta acción no se puede deshacer.
+                </p>
+                <button class="btn-eliminar-cuenta"
+                        onclick="confirmarEliminar()">
+                    Eliminar mi cuenta
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer id="contacto">
+    <div class="footer-grid">
+        <div class="footer-marca">
+            <div class="footer-logo">Óptica<span>Miriam</span></div>
+            <p class="footer-desc">Tu óptica de confianza online desde 2025.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Tienda</h4>
+            <ul>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="recomendador.html">Recomendador</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Ayuda</h4>
+            <ul>
+                <li><a href="#">Envíos</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="#">Privacidad</a></li>
+                <li><a href="#">Términos</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 ÓpticaMiriam. Todos los derechos reservados.</p>
+        <p>Hecho con ❤️ como proyecto final de grado</p>
+    </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+
+// ── NAVEGACIÓN ENTRE SECCIONES ────────────────────────
+document.querySelectorAll('.menu-item[data-seccion]').forEach(item => {
+    item.addEventListener('click', function(e) {
+        e.preventDefault();
+        const seccion = this.dataset.seccion;
+
+        // Quitamos "activo" de todos los items del menú
+        document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('activo'));
+        // Se lo ponemos al clicado
+        this.classList.add('activo');
+
+        // Ocultamos todas las secciones
+        document.querySelectorAll('.cuenta-seccion').forEach(s => s.classList.remove('activa'));
+        // Mostramos la sección correspondiente
+        document.getElementById(`seccion-${seccion}`).classList.add('activa');
+    });
+});
+
+
+// ── EDITAR PERFIL ─────────────────────────────────────
+function toggleEditar() {
+    const inputs  = document.querySelectorAll('#formPerfil .form-input');
+    const botones = document.getElementById('formBotones');
+    const btnEdit = document.getElementById('btnEditar');
+    const editando = inputs[0].disabled === false;
+
+    if (editando) {
+        cancelarEdicion();
+    } else {
+        // Activamos todos los inputs
+        inputs.forEach(inp => inp.disabled = false);
+        botones.style.display = 'flex';
+        btnEdit.textContent   = '✕ Cancelar';
+    }
+}
+
+function cancelarEdicion() {
+    const inputs  = document.querySelectorAll('#formPerfil .form-input');
+    const botones = document.getElementById('formBotones');
+    const btnEdit = document.getElementById('btnEditar');
+
+    inputs.forEach(inp => inp.disabled = true);
+    botones.style.display = 'none';
+    btnEdit.textContent   = '✏️ Editar';
+}
+
+function guardarPerfil() {
+    // Actualizamos el nombre en el sidebar
+    const nombre   = document.getElementById('inputNombre').value;
+    const apellidos = document.getElementById('inputApellidos').value;
+    const email    = document.getElementById('inputEmail').value;
+
+    document.getElementById('cuentaNombre').textContent = `${nombre} ${apellidos}`;
+    document.getElementById('cuentaEmail').textContent  = email;
+    document.getElementById('cuentaAvatar').textContent = nombre.charAt(0).toUpperCase();
+
+    cancelarEdicion();
+
+    // Mostramos mensaje de éxito
+    const msg = document.getElementById('mensajeGuardado');
+    msg.style.display = 'flex';
+    setTimeout(() => msg.style.display = 'none', 3000);
+}
+
+
+// ── CAMBIAR CONTRASEÑA ────────────────────────────────
+function cambiarPassword() {
+    const actual   = document.getElementById('passActual').value;
+    const nueva    = document.getElementById('passNueva').value;
+    const repetir  = document.getElementById('passRepetir').value;
+
+    if (!actual || !nueva || !repetir) {
+        alert('Por favor rellena todos los campos');
+        return;
+    }
+    if (nueva.length < 6) {
+        alert('La nueva contraseña debe tener al menos 6 caracteres');
+        return;
+    }
+    if (nueva !== repetir) {
+        alert('Las contraseñas no coinciden');
+        return;
+    }
+
+    // En producción aquí harías un fetch() a PHP
+    alert('✅ Contraseña cambiada correctamente');
+    document.getElementById('passActual').value  = '';
+    document.getElementById('passNueva').value   = '';
+    document.getElementById('passRepetir').value = '';
+}
+
+
+// ── ELIMINAR CUENTA ───────────────────────────────────
+function confirmarEliminar() {
+    if (confirm('⚠️ ¿Estás segura de que quieres eliminar tu cuenta? Esta acción no se puede deshacer.')) {
+        alert('Cuenta eliminada. Hasta pronto 👋');
+        window.location.href = 'index.html';
+    }
+}
+
+</script>
+
+</body>
+</html>

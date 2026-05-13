@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - Admin ÓpticaMiriam</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="sidebar-logo">Óptica<span>Miriam</span></div>
+    <div class="sidebar-menu">
+        <a href="index.html">🏠 Inicio</a>
+        <a href="productos.html">👓 Productos</a>
+        <a href="pedidos.html" class="activo">📦 Pedidos</a>
+        <hr class="sidebar-sep">
+        <a href="../index.html">🌐 Ver tienda</a>
+        <a href="../login.html" class="danger">🚪 Cerrar sesión</a>
+    </div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="contenido">
+
+    <h1 class="page-titulo">Gestión de pedidos</h1>
+
+    <!-- Filtros -->
+    <div class="filtros">
+        <input type="text" id="buscador" placeholder="🔍 Buscar por cliente o nº pedido..." oninput="mostrarPedidos()">
+        <select id="filtroEstado" onchange="mostrarPedidos()">
+            <option value="todos">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="pagado">Pagado</option>
+            <option value="enviado">Enviado</option>
+            <option value="entregado">Entregado</option>
+            <option value="cancelado">Cancelado</option>
+        </select>
+    </div>
+
+    <!-- Tabla -->
+    <div class="tabla-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                    <th>Estado actual</th>
+                    <th>Cambiar estado</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+            <tbody id="tablaPedidos"></tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<!-- MODAL DETALLE PEDIDO -->
+<div class="modal-fondo" id="modalDetalle">
+    <div class="modal">
+        <div class="modal-head">
+            <h2 id="modalTitulo">Detalle del pedido</h2>
+            <button class="modal-cerrar" onclick="cerrarModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modalContenido">
+            <!-- Se rellena con JS -->
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFICACIÓN -->
+<div class="notificacion" id="notificacion"></div>
+
+
+<script>
+
+// Pedidos de ejemplo
+var pedidos = [
+    {
+        id: 'OM-2025-003',
+        cliente: 'Miriam García López',
+        email: 'miriam@email.com',
+        fecha: '15/03/2025',
+        estado: 'enviado',
+        total: 219.98,
+        direccion: 'Calle Mayor 15, 28001 Madrid',
+        productos: [
+            { nombre: 'Ray-Ban Aviator', cantidad: 1, precio: 129.99 },
+            { nombre: 'Vogue VO5051S',   cantidad: 1, precio: 89.99  },
+        ]
+    },
+    {
+        id: 'OM-2025-002',
+        cliente: 'Carlos López Martín',
+        email: 'carlos@email.com',
+        fecha: '08/02/2025',
+        estado: 'entregado',
+        total: 149.99,
+        direccion: 'Avda. del Parque 8, 46001 Valencia',
+        productos: [
+            { nombre: 'Oakley Holbrook', cantidad: 1, precio: 149.99 },
+        ]
+    },
+    {
+        id: 'OM-2025-001',
+        cliente: 'Ana Martínez Ruiz',
+        email: 'ana@email.com',
+        fecha: '20/01/2025',
+        estado: 'pendiente',
+        total: 99.99,
+        direccion: 'Gran Vía 42, 48001 Bilbao',
+        productos: [
+            { nombre: 'Carrera 1001/S', cantidad: 1, precio: 99.99 },
+        ]
+    },
+];
+
+// Qué estados puede pasar a cada estado
+var siguientes = {
+    pendiente:  ['pagado', 'cancelado'],
+    pagado:     ['enviado', 'cancelado'],
+    enviado:    ['entregado'],
+    entregado:  [],
+    cancelado:  [],
+};
+
+var textoEstado = {
+    pendiente: 'Pendiente', pagado: 'Pagado',
+    enviado: 'Enviado', entregado: 'Entregado', cancelado: 'Cancelado'
+};
+
+
+// Mostrar tabla
+function mostrarPedidos() {
+    var busqueda = document.getElementById('buscador').value.toLowerCase();
+    var estado   = document.getElementById('filtroEstado').value;
+    var html = '';
+
+    for (var i = 0; i < pedidos.length; i++) {
+        var p = pedidos[i];
+
+        if (estado !== 'todos' && p.estado !== estado) continue;
+        if (busqueda !== '' && p.id.toLowerCase().indexOf(busqueda) === -1 && p.cliente.toLowerCase().indexOf(busqueda) === -1) continue;
+
+        // Botones para cambiar estado
+        var botonesHtml = '';
+        var sig = siguientes[p.estado];
+        for (var j = 0; j < sig.length; j++) {
+            var clase = sig[j] === 'cancelado' ? 'btn-estado cancelar' : 'btn-estado';
+            botonesHtml += '<button class="' + clase + '" onclick="cambiarEstado(\'' + p.id + '\', \'' + sig[j] + '\')">';
+            if (sig[j] === 'pagado')    botonesHtml += '✅ Marcar pagado';
+            if (sig[j] === 'enviado')   botonesHtml += '🚚 Marcar enviado';
+            if (sig[j] === 'entregado') botonesHtml += '📦 Marcar entregado';
+            if (sig[j] === 'cancelado') botonesHtml += '❌ Cancelar';
+            botonesHtml += '</button>';
+        }
+        if (botonesHtml === '') botonesHtml = '<span style="color:#999;font-size:13px">Sin acciones</span>';
+
+        html += '<tr>';
+        html += '<td><strong>' + p.id + '</strong></td>';
+        html += '<td>' + p.cliente + '<br><small style="color:#999">' + p.email + '</small></td>';
+        html += '<td>' + p.fecha + '</td>';
+        html += '<td><strong>' + p.total.toFixed(2).replace('.', ',') + ' €</strong></td>';
+        html += '<td><span class="badge ' + p.estado + '">' + textoEstado[p.estado] + '</span></td>';
+        html += '<td style="min-width:140px">' + botonesHtml + '</td>';
+        html += '<td><button class="btn-ver" onclick="verDetalle(\'' + p.id + '\')">Ver →</button></td>';
+        html += '</tr>';
+    }
+
+    if (html === '') {
+        html = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#999">No se encontraron pedidos</td></tr>';
+    }
+
+    document.getElementById('tablaPedidos').innerHTML = html;
+}
+
+
+// Cambiar estado de un pedido
+function cambiarEstado(id, nuevoEstado) {
+    for (var i = 0; i < pedidos.length; i++) {
+        if (pedidos[i].id === id) {
+            pedidos[i].estado = nuevoEstado;
+            break;
+        }
+    }
+    mostrarPedidos();
+
+    // Mostrar notificación
+    var notif = document.getElementById('notificacion');
+    notif.textContent = '✅ Pedido ' + id + ' → ' + textoEstado[nuevoEstado];
+    notif.classList.add('visible');
+    setTimeout(function() { notif.classList.remove('visible'); }, 2500);
+}
+
+
+// Ver detalle del pedido en modal
+function verDetalle(id) {
+    var p = null;
+    for (var i = 0; i < pedidos.length; i++) {
+        if (pedidos[i].id === id) { p = pedidos[i]; break; }
+    }
+    if (!p) return;
+
+    document.getElementById('modalTitulo').textContent = 'Pedido ' + p.id;
+
+    var productosHtml = '';
+    for (var j = 0; j < p.productos.length; j++) {
+        var pr = p.productos[j];
+        productosHtml += '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee">';
+        productosHtml += '<div>' + pr.nombre + ' <small style="color:#999">x' + pr.cantidad + '</small></div>';
+        productosHtml += '<div><strong>' + (pr.precio * pr.cantidad).toFixed(2).replace('.', ',') + ' €</strong></div>';
+        productosHtml += '</div>';
+    }
+
+    document.getElementById('modalContenido').innerHTML =
+        '<p style="margin-bottom:8px"><strong>Cliente:</strong> ' + p.cliente + '</p>' +
+        '<p style="margin-bottom:8px"><strong>Email:</strong> ' + p.email + '</p>' +
+        '<p style="margin-bottom:8px"><strong>Fecha:</strong> ' + p.fecha + '</p>' +
+        '<p style="margin-bottom:8px"><strong>Dirección:</strong> ' + p.direccion + '</p>' +
+        '<p style="margin-bottom:16px"><strong>Estado:</strong> <span class="badge ' + p.estado + '">' + textoEstado[p.estado] + '</span></p>' +
+        '<h3 style="margin-bottom:10px;font-size:14px;color:#444">Productos</h3>' +
+        productosHtml +
+        '<div style="display:flex;justify-content:space-between;padding-top:14px;font-size:16px">' +
+        '<strong>Total</strong>' +
+        '<strong>' + p.total.toFixed(2).replace('.', ',') + ' €</strong>' +
+        '</div>';
+
+    document.getElementById('modalDetalle').classList.add('abierto');
+}
+
+function cerrarModal() {
+    document.getElementById('modalDetalle').classList.remove('abierto');
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') cerrarModal();
+});
+
+
+// Cargar al abrir
+mostrarPedidos();
+
+</script>
+
+</body>
+</html>
