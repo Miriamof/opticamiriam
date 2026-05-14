@@ -35,7 +35,9 @@ require_once 'includes/header.php';
     </div>
     <div class="hero-imagen">
         <div class="hero-imagen-placeholder">
-            <div class="icono-gafa">👓</div>
+          <img src="<?= SITE_URL ?>/assets/img/portada.png" 
+             alt="ÓpticaMiriam" 
+             style="width:70%; height:auto; object-fit:cover;"> 
         </div>
         <div class="hero-badge">
             <div class="hero-badge-icono">✨</div>

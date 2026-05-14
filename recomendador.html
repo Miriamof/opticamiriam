@@ -7,34 +7,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="assets/css/recomendador.css">
-
-    <!-- Vue 3 — cargamos desde CDN, sin necesidad de instalación -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-
-    <!-- face-api.js — la librería de detección facial -->
     <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════
-     NAVBAR
-════════════════════════════════════════════ -->
 <nav class="navbar">
-    <a href="index.html" class="navbar-logo">Óptica<span>Miriam</span></a>
+    <a href="index.php" class="navbar-logo">Óptica<span>Miriam</span></a>
     <ul class="navbar-links">
-        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="catalogo.php">Catálogo</a></li>
         <li><a href="recomendador.html" style="color: var(--negro)">Recomendador</a></li>
     </ul>
     <div class="navbar-acciones">
-        <a href="login.html" class="btn-nav-login">Iniciar sesión</a>
-        <a href="carrito.html" class="btn-nav-carrito">🛒 Carrito</a>
+        <a href="login.php" class="btn-nav-login">Iniciar sesión</a>
+        <a href="carrito.php" class="btn-nav-carrito">🛒 Carrito</a>
     </div>
 </nav>
 
-
-<!-- ═══════════════════════════════════════════
-     CABECERA
-════════════════════════════════════════════ -->
 <header class="rec-header">
     <span class="hero-etiqueta">✦ Tecnología exclusiva</span>
     <h1 class="rec-titulo">Recomendador <em>facial</em></h1>
@@ -44,14 +33,9 @@
     </p>
 </header>
 
-
-<!-- ═══════════════════════════════════════════
-     APLICACIÓN VUE
-     Todo lo que está dentro de #app es Vue
-════════════════════════════════════════════ -->
 <div id="app">
 
-    <!-- ── PASO 1: Pantalla de inicio ── -->
+    <!-- Pantalla de inicio -->
     <div class="rec-paso" v-if="paso === 'inicio'">
         <div class="rec-pasos-lista">
             <div class="paso-item">
@@ -89,40 +73,22 @@
         </p>
     </div>
 
-
-    <!-- ── PASO 2: Cámara activa ── -->
+    <!-- Pantalla de cámara -->
     <div class="rec-paso" v-if="paso === 'camara'">
-
         <div class="camara-contenedor">
-
-            <!-- El vídeo de la cámara -->
-            <video
-                ref="video"
-                class="camara-video"
-                autoplay
-                muted
-                playsinline
-            ></video>
-
-            <!-- Canvas superpuesto donde dibujamos los puntos faciales -->
+            <video ref="video" class="camara-video" autoplay muted playsinline></video>
             <canvas ref="canvas" class="camara-canvas"></canvas>
-
-            <!-- Marco guía para centrar la cara -->
             <div class="camara-marco">
                 <div class="marco-esquina tl"></div>
                 <div class="marco-esquina tr"></div>
                 <div class="marco-esquina bl"></div>
                 <div class="marco-esquina br"></div>
             </div>
-
-            <!-- Estado de la detección -->
             <div class="camara-estado" :class="estadoClase">
                 {{ estadoTexto }}
             </div>
-
         </div>
 
-        <!-- Mensajes de ayuda -->
         <div class="camara-consejos">
             <div class="consejo" :class="{ activo: caraDetectada }">
                 {{ caraDetectada ? '✅ Cara detectada' : '👤 Buscando cara...' }}
@@ -140,16 +106,11 @@
             >
                 {{ analizando ? '⏳ Analizando...' : '✨ Analizar mi cara' }}
             </button>
-
-            <button class="btn-cancelar" @click="cancelarCamara">
-                Cancelar
-            </button>
+            <button class="btn-cancelar" @click="cancelarCamara">Cancelar</button>
         </div>
-
     </div>
 
-
-    <!-- ── PASO 3: Cargando análisis ── -->
+    <!-- Pantalla de carga -->
     <div class="rec-paso cargando-paso" v-if="paso === 'cargando'">
         <div class="cargando-animacion">
             <div class="cargando-circulo"></div>
@@ -157,19 +118,15 @@
         </div>
         <h2 class="cargando-titulo">Analizando tu cara...</h2>
         <p class="cargando-subtitulo">Calculando proporciones y forma facial</p>
-
-        <!-- Barra de progreso -->
         <div class="cargando-barra">
             <div class="cargando-relleno" :style="{ width: progreso + '%' }"></div>
         </div>
         <p class="cargando-porcentaje">{{ progreso }}%</p>
     </div>
 
-
-    <!-- ── PASO 4: Resultados ── -->
+    <!-- Pantalla de resultados -->
     <div class="rec-resultados" v-if="paso === 'resultado'">
 
-        <!-- Forma detectada -->
         <div class="resultado-forma">
             <div class="forma-badge">
                 <div class="forma-emoji">{{ formaInfo.emoji }}</div>
@@ -179,46 +136,38 @@
                     <p class="forma-desc">{{ formaInfo.descripcion }}</p>
                 </div>
             </div>
-
-            <!-- Características de la forma -->
             <div class="forma-caracteristicas">
-                <div
-                    class="caracteristica"
-                    v-for="car in formaInfo.caracteristicas"
-                    :key="car"
-                >
+                <div class="caracteristica" v-for="car in formaInfo.caracteristicas" :key="car">
                     <span class="car-icono">✦</span>
                     {{ car }}
                 </div>
             </div>
         </div>
 
-        <!-- Gafas recomendadas -->
         <div class="resultado-gafas">
             <div class="resultado-gafas-cabecera">
-                <h3 class="resultado-titulo">
-                    Gafas perfectas para ti
-                </h3>
+                <h3 class="resultado-titulo">Gafas perfectas para ti</h3>
                 <p class="resultado-subtitulo">
                     Seleccionadas especialmente para tu forma de cara {{ formaDetectada }}
                 </p>
             </div>
 
             <div class="gafas-grid">
-                <div
-                    class="gafa-card"
-                    v-for="gafa in gafasRecomendadas"
-                    :key="gafa.id"
-                >
+                <div class="gafa-card" v-for="gafa in gafasRecomendadas" :key="gafa.id">
                     <div class="gafa-imagen">
-                        {{ gafa.emoji }}
+                        <img
+                            v-if="gafa.imagen"
+                            :src="'/opticamiriam/uploads/productos/' + gafa.imagen"
+                            :alt="gafa.nombre"
+                            style="width:100%; height:100%; object-fit:cover;">
+                        <span v-else>👓</span>
                         <span class="gafa-match">{{ gafa.match }}% compatibilidad</span>
                     </div>
                     <div class="gafa-info">
                         <div class="gafa-cat">{{ gafa.categoria }}</div>
                         <div class="gafa-nombre">{{ gafa.nombre }}</div>
                         <div class="gafa-precio">{{ gafa.precio }} €</div>
-                        <a :href="'producto.html?id=' + gafa.id" class="btn-ver-gafa">
+                        <a :href="'/opticamiriam/producto.php?id=' + gafa.id" class="btn-ver-gafa">
                             Ver producto
                         </a>
                     </div>
@@ -226,24 +175,15 @@
             </div>
         </div>
 
-        <!-- Botones de acción -->
         <div class="resultado-acciones">
-            <button class="btn-primario" @click="reiniciar">
-                🔄 Repetir análisis
-            </button>
-            <a href="catalogo.html" class="btn-secundario">
-                Ver todo el catálogo
-            </a>
+            <button class="btn-primario" @click="reiniciar">🔄 Repetir análisis</button>
+            <a href="catalogo.php" class="btn-secundario">Ver todo el catálogo</a>
         </div>
 
     </div>
 
-</div><!-- fin #app -->
+</div>
 
-
-<!-- ═══════════════════════════════════════════
-     FOOTER
-════════════════════════════════════════════ -->
 <footer id="contacto">
     <div class="footer-grid">
         <div class="footer-marca">
@@ -253,15 +193,15 @@
         <div class="footer-col">
             <h4>Tienda</h4>
             <ul>
-                <li><a href="catalogo.html">Catálogo completo</a></li>
+                <li><a href="catalogo.php">Catálogo completo</a></li>
                 <li><a href="recomendador.html">Recomendador</a></li>
             </ul>
         </div>
         <div class="footer-col">
             <h4>Mi cuenta</h4>
             <ul>
-                <li><a href="login.html">Iniciar sesión</a></li>
-                <li><a href="registro.html">Registrarse</a></li>
+                <li><a href="login.php">Iniciar sesión</a></li>
+                <li><a href="registro.php">Registrarse</a></li>
             </ul>
         </div>
         <div class="footer-col">
@@ -274,46 +214,27 @@
     </div>
     <div class="footer-bottom">
         <p>&copy; 2025 ÓpticaMiriam. Todos los derechos reservados.</p>
-        <p>Hecho con ❤️ como proyecto final de grado</p>
     </div>
 </footer>
 
-
-<!-- ═══════════════════════════════════════════
-     JAVASCRIPT — Vue + face-api.js
-════════════════════════════════════════════ -->
 <script>
 
 const { createApp } = Vue;
 
 createApp({
 
-    // ── DATA: todos los datos reactivos de la app ─────
-    // "Reactivo" significa que cuando cambia un dato,
-    // Vue actualiza el HTML automáticamente
     data() {
         return {
-            // Control de qué pantalla mostrar
-            // Valores posibles: 'inicio', 'camara', 'cargando', 'resultado'
             paso: 'inicio',
-
-            // Estado de la cámara y detección
             caraDetectada: false,
-            analizando:    false,
-            progreso:      0,
-            estadoTexto:   'Iniciando cámara...',
-            estadoClase:   'estado-buscando',
-
-            // Resultado del análisis
+            analizando: false,
+            progreso: 0,
+            estadoTexto: 'Iniciando cámara...',
+            estadoClase: 'estado-buscando',
             formaDetectada: '',
-
-            // Stream de la cámara (para poder apagarla después)
             streamCamara: null,
-
-            // Intervalo de detección (para poder pararlo)
             intervaloDeteccion: null,
 
-            // Información de cada forma de cara
             formasInfo: {
                 'ovalada': {
                     emoji: '🥚',
@@ -367,60 +288,59 @@ createApp({
                 }
             },
 
-            // Productos del catálogo con recomendación por forma
             todosLosProductos: [
                 {
                     id: 1, nombre: 'Ray-Ban Aviator',
-                    precio: '129,99', emoji: '🕶️',
+                    precio: '129,99', imagen: 'rayban.jpg',
                     categoria: 'Gafas de Sol',
                     formas: ['ovalada', 'corazón', 'redonda'],
-                    match: { ovalada: 98, corazón: 95, redonda: 82 }
+                    match: { ovalada: 98, 'corazón': 95, redonda: 82 }
                 },
                 {
                     id: 2, nombre: 'Oakley Holbrook',
-                    precio: '119,99', emoji: '😎',
+                    precio: '119,99', imagen: 'oakley.jpg',
                     categoria: 'Gafas de Sol',
                     formas: ['ovalada', 'alargada', 'cuadrada'],
                     match: { ovalada: 94, alargada: 96, cuadrada: 85 }
                 },
                 {
                     id: 3, nombre: 'Vogue VO5051S',
-                    precio: '89,99', emoji: '👓',
+                    precio: '89,99', imagen: 'vogue.jpg',
                     categoria: 'Graduadas',
                     formas: ['redonda', 'cuadrada', 'corazón'],
-                    match: { redonda: 97, cuadrada: 93, corazón: 88 }
+                    match: { redonda: 97, cuadrada: 93, 'corazón': 88 }
                 },
                 {
                     id: 4, nombre: 'Carrera 1001/S',
-                    precio: '99,99', emoji: '🕶️',
+                    precio: '99,99', imagen: 'carrera.jpg',
                     categoria: 'Gafas de Sol',
                     formas: ['ovalada', 'redonda', 'corazón'],
-                    match: { ovalada: 90, redonda: 94, corazón: 86 }
+                    match: { ovalada: 90, redonda: 94, 'corazón': 86 }
                 },
                 {
                     id: 5, nombre: 'Persol PO3019S',
-                    precio: '179,99', emoji: '🕶️',
+                    precio: '179,99', imagen: 'persol.jpg',
                     categoria: 'Gafas de Sol',
                     formas: ['cuadrada', 'alargada', 'ovalada'],
                     match: { cuadrada: 96, alargada: 91, ovalada: 85 }
                 },
                 {
                     id: 6, nombre: 'Silhouette Momentum',
-                    precio: '189,99', emoji: '👓',
+                    precio: '189,99', imagen: 'silhouette.jpg',
                     categoria: 'Graduadas',
                     formas: ['ovalada', 'redonda', 'cuadrada', 'corazón', 'alargada'],
-                    match: { ovalada: 88, redonda: 88, cuadrada: 88, corazón: 88, alargada: 88 }
+                    match: { ovalada: 88, redonda: 88, cuadrada: 88, 'corazón': 88, alargada: 88 }
                 },
                 {
                     id: 7, nombre: 'Guess GU7611',
-                    precio: '79,99', emoji: '🕶️',
+                    precio: '79,99', imagen: 'guess.jpg',
                     categoria: 'Gafas de Sol',
                     formas: ['redonda', 'cuadrada', 'corazón'],
-                    match: { redonda: 92, cuadrada: 89, corazón: 95 }
+                    match: { redonda: 92, cuadrada: 89, 'corazón': 95 }
                 },
                 {
                     id: 8, nombre: 'Nike Vortex',
-                    precio: '109,99', emoji: '🏃',
+                    precio: '109,99', imagen: 'nike.jpg',
                     categoria: 'Deportivas',
                     formas: ['ovalada', 'alargada'],
                     match: { ovalada: 91, alargada: 94 }
@@ -429,11 +349,7 @@ createApp({
         };
     },
 
-    // ── COMPUTED: datos calculados automáticamente ────
-    // Se recalculan solos cuando cambia un dato del que dependen
     computed: {
-
-        // Información de la forma detectada
         formaInfo() {
             return this.formasInfo[this.formaDetectada] || {
                 emoji: '🔍',
@@ -442,36 +358,23 @@ createApp({
             };
         },
 
-        // Filtra y ordena los productos recomendados para la forma detectada
         gafasRecomendadas() {
             if (!this.formaDetectada) return [];
-
             return this.todosLosProductos
-                // Solo los que son compatibles con la forma detectada
                 .filter(p => p.formas.includes(this.formaDetectada))
-                // Añadimos el porcentaje de compatibilidad
-                .map(p => ({
-                    ...p, // Copiamos todas las propiedades del producto
-                    match: p.match[this.formaDetectada] || 80
-                }))
-                // Ordenamos de mayor a menor compatibilidad
+                .map(p => ({ ...p, match: p.match[this.formaDetectada] || 80 }))
                 .sort((a, b) => b.match - a.match)
-                // Solo mostramos los 4 primeros
                 .slice(0, 4);
         }
     },
 
-    // ── METHODS: funciones de la app ──────────────────
     methods: {
 
-        // ── Paso 1: cargar los modelos de face-api.js y activar cámara
         async iniciarCamara() {
             this.paso = 'camara';
             this.estadoTexto = 'Cargando modelos de IA...';
 
             try {
-                // Cargamos los modelos desde la carpeta /models
-                // Estos archivos hay que descargarlos (instrucciones al final)
                 await Promise.all([
                     faceapi.nets.tinyFaceDetector.loadFromUri('/opticamiriam/models'),
                     faceapi.nets.faceLandmark68Net.loadFromUri('/opticamiriam/models'),
@@ -479,82 +382,63 @@ createApp({
 
                 this.estadoTexto = 'Activando cámara...';
 
-                // Pedimos permiso para usar la cámara
                 this.streamCamara = await navigator.mediaDevices.getUserMedia({
                     video: { width: 640, height: 480, facingMode: 'user' }
                 });
 
-                // Asignamos el stream al elemento <video>
-                // this.$refs.video accede al elemento con ref="video" en el HTML
                 this.$refs.video.srcObject = this.streamCamara;
 
-                // Esperamos a que el vídeo esté listo
                 await new Promise(resolve => {
                     this.$refs.video.onloadedmetadata = resolve;
                 });
 
-                // Ajustamos el canvas al mismo tamaño que el vídeo
                 this.$refs.canvas.width  = this.$refs.video.videoWidth;
                 this.$refs.canvas.height = this.$refs.video.videoHeight;
 
                 this.estadoTexto = 'Buscando cara...';
 
-                // Iniciamos la detección continua cada 200ms
                 this.intervaloDeteccion = setInterval(() => {
                     this.detectarCara();
                 }, 200);
 
             } catch (error) {
-                // Si el usuario deniega la cámara o hay otro error
                 console.error('Error cámara:', error);
-                this.estadoTexto   = '❌ No se pudo acceder a la cámara';
-                this.estadoClase   = 'estado-error';
+                this.estadoTexto = '❌ No se pudo acceder a la cámara';
+                this.estadoClase = 'estado-error';
             }
         },
 
-        // ── Detección continua: se llama cada 200ms
         async detectarCara() {
             if (!this.$refs.video) return;
 
-            // Detectamos la cara y los 68 puntos faciales
             const deteccion = await faceapi
-                .detectSingleFace(
-                    this.$refs.video,
-                    new faceapi.TinyFaceDetectorOptions()
-                )
+                .detectSingleFace(this.$refs.video, new faceapi.TinyFaceDetectorOptions())
                 .withFaceLandmarks();
 
             if (deteccion) {
-                // ✅ Cara encontrada
                 this.caraDetectada = true;
                 this.estadoTexto   = '✅ Cara detectada — ya puedes analizar';
                 this.estadoClase   = 'estado-ok';
 
-                // Dibujamos los puntos en el canvas
                 const ctx = this.$refs.canvas.getContext('2d');
                 ctx.clearRect(0, 0, this.$refs.canvas.width, this.$refs.canvas.height);
                 faceapi.draw.drawFaceLandmarks(this.$refs.canvas, deteccion);
-
             } else {
-                // ❌ No hay cara
                 this.caraDetectada = false;
                 this.estadoTexto   = '👤 Centra tu cara en la cámara';
                 this.estadoClase   = 'estado-buscando';
 
-                // Limpiamos el canvas
                 const ctx = this.$refs.canvas.getContext('2d');
                 ctx.clearRect(0, 0, this.$refs.canvas.width, this.$refs.canvas.height);
             }
         },
 
-        // ── Paso 2: analizar los landmarks y determinar la forma
         async analizarCara() {
             if (!this.caraDetectada || this.analizando) return;
 
             this.analizando = true;
-            clearInterval(this.intervaloDeteccion); // Paramos la detección continua
+            clearInterval(this.intervaloDeteccion);
 
-            // Obtenemos la detección final con los landmarks
             const deteccion = await faceapi
                 .detectSingleFace(this.$refs.video, new faceapi.TinyFaceDetectorOptions())
                 .withFaceLandmarks();
@@ -562,105 +446,54 @@ createApp({
             if (!deteccion) {
                 this.analizando = false;
                 this.estadoTexto = 'No se detectó cara. Inténtalo de nuevo.';
-                clearInterval(this.intervaloDeteccion);
                 this.intervaloDeteccion = setInterval(() => this.detectarCara(), 200);
                 return;
             }
 
-            // Apagamos la cámara
             this.pararCamara();
-
-            // Mostramos la pantalla de carga con progreso animado
             this.paso     = 'cargando';
             this.progreso = 0;
 
-            // Animamos la barra de progreso
             const intervaloProgreso = setInterval(() => {
                 this.progreso += 5;
                 if (this.progreso >= 100) clearInterval(intervaloProgreso);
             }, 80);
 
-            // Calculamos la forma de la cara con los landmarks
             const forma = this.calcularForma(deteccion.landmarks);
-
-            // Esperamos a que la animación termine (aprox 2 segundos)
             await new Promise(resolve => setTimeout(resolve, 2000));
 
-            // Mostramos los resultados
             this.formaDetectada = forma;
             this.paso           = 'resultado';
             this.analizando     = false;
         },
 
-        // ── El algoritmo clave: calcular la forma de la cara ─
-        // Recibe los 68 puntos (landmarks) y devuelve el nombre de la forma
         calcularForma(landmarks) {
-
-            // Obtenemos los puntos que nos interesan
-            // Los landmarks están numerados: 0-16 mandíbula, 17-26 cejas,
-            // 27-35 nariz, 36-47 ojos, 48-67 boca
             const puntos = landmarks.positions;
 
-            // Puntos de la mandíbula (0 al 16)
-            const puntosMandibu = puntos.slice(0, 17);
+            const anchoFrente  = this.distancia(puntos[17], puntos[26]);
+            const anchoPomulos = this.distancia(puntos[1],  puntos[15]);
+            const anchoMandibu = this.distancia(puntos[3],  puntos[13]);
+            const largoCara    = this.distancia(puntos[27], puntos[8]);
 
-            // Calculamos las medidas clave
-            // Ancho de la frente: entre los puntos 17 y 26 (inicio de cejas)
-            const anchoFrente = this.distancia(puntos[17], puntos[26]);
-
-            // Ancho de los pómulos: entre los puntos 1 y 15 (mejillas)
-            const anchoPomulos = this.distancia(puntos[1], puntos[15]);
-
-            // Ancho de la mandíbula: entre los puntos 3 y 13
-            const anchoMandibu = this.distancia(puntos[3], puntos[13]);
-
-            // Largo de la cara: desde la frente (punto 27) hasta la barbilla (punto 8)
-            const largoCara = this.distancia(puntos[27], puntos[8]);
-
-            // Calculamos ratios (proporciones)
             const ratioLargoAncho    = largoCara / anchoPomulos;
             const ratioFrenteMandibu = anchoFrente / anchoMandibu;
-            const ratioPomulMandibu  = anchoPomulos / anchoMandibu;
 
-            // ── Clasificación por ratios ──────────────────
-            // Estos valores son aproximaciones — puedes ajustarlos
+            if (ratioLargoAncho > 1.75)                               return 'alargada';
+            if (ratioLargoAncho < 1.25 && ratioFrenteMandibu < 1.15)  return 'redonda';
+            if (ratioFrenteMandibu < 1.1 && ratioLargoAncho < 1.5)    return 'cuadrada';
+            if (ratioFrenteMandibu > 1.3)                              return 'corazón';
 
-            // Alargada: cara mucho más larga que ancha
-            if (ratioLargoAncho > 1.75) {
-                return 'alargada';
-            }
-
-            // Redonda: largo ≈ ancho, sin diferencia entre frente y mandíbula
-            if (ratioLargoAncho < 1.25 && ratioFrenteMandibu < 1.15) {
-                return 'redonda';
-            }
-
-            // Cuadrada: frente ≈ mandíbula, cara no muy larga
-            if (ratioFrenteMandibu < 1.1 && ratioLargoAncho < 1.5) {
-                return 'cuadrada';
-            }
-
-            // Corazón: frente mucho más ancha que la mandíbula
-            if (ratioFrenteMandibu > 1.3) {
-                return 'corazón';
-            }
-
-            // Ovalada: el resto de casos (la más común)
             return 'ovalada';
         },
 
-        // ── Función auxiliar: distancia entre dos puntos ──
-        // Usamos el teorema de Pitágoras: √((x2-x1)² + (y2-y1)²)
         distancia(punto1, punto2) {
             const dx = punto2.x - punto1.x;
             const dy = punto2.y - punto1.y;
             return Math.sqrt(dx * dx + dy * dy);
         },
 
-        // ── Apagar la cámara ──────────────────────────────
         pararCamara() {
             if (this.streamCamara) {
-                // Paramos todas las pistas de vídeo
                 this.streamCamara.getTracks().forEach(track => track.stop());
                 this.streamCamara = null;
             }
@@ -670,14 +503,12 @@ createApp({
             }
         },
 
-        // ── Cancelar y volver al inicio ───────────────────
         cancelarCamara() {
             this.pararCamara();
             this.caraDetectada = false;
             this.paso          = 'inicio';
         },
 
-        // ── Repetir el análisis ───────────────────────────
         reiniciar() {
             this.paso           = 'inicio';
             this.formaDetectada = '';
@@ -686,13 +517,11 @@ createApp({
         }
     },
 
-    // ── UNMOUNTED: se ejecuta al salir de la página ───
-    // Importante: siempre apagamos la cámara al salir
     unmounted() {
         this.pararCamara();
     }
 
-}).mount('#app'); // Conectamos Vue con el div id="app"
+}).mount('#app');
 
 </script>
 

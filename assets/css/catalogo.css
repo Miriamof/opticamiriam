@@ -271,6 +271,12 @@
     justify-content: center;
     font-size: 64px;
     position: relative;
+    overflow: hidden;
+}
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .producto-badge-oferta {

@@ -5,7 +5,7 @@ $db = (new Database())->getConexion();
 
 // Recogemos los filtros de la URL
 $categoria = isset($_GET['categoria']) ? (int)$_GET['categoria'] : 0;
-$precio    = isset($_GET['precio'])    ? (int)$_GET['precio']    : 250;
+$precio    = isset($_GET['precio'])    ? (int)$_GET['precio']    : 500;
 $busqueda  = isset($_GET['busqueda'])  ? trim($_GET['busqueda']) : '';
 
 // Consulta con filtros
@@ -76,7 +76,7 @@ require_once 'includes/header.php';
                 <label class="filtro-label">
                     Precio máximo: <strong id="valorPrecio"><?= $precio ?> €</strong>
                 </label>
-                <input type="range" name="precio" min="0" max="250" value="<?= $precio ?>"
+                <input type="range" name="precio" min="0" max="500" value="<?= $precio ?>"
                        oninput="document.getElementById('valorPrecio').textContent = this.value + ' €'">
             </div>
 
@@ -111,10 +111,11 @@ require_once 'includes/header.php';
                 <?php foreach ($productos as $p): ?>
     <div class="producto-card">
         <a href="producto.php?id=<?= $p['id'] ?>">
-            <div class="producto-imagen">
+            <div class="producto-imagen" style="height:200px; overflow:hidden;">
                 <?php if ($p['imagen_principal']): ?>
                     <img src="uploads/productos/<?= htmlspecialchars($p['imagen_principal']) ?>"
-                         alt="<?= htmlspecialchars($p['nombre']) ?>">
+                         alt="<?= htmlspecialchars($p['nombre']) ?>"
+                         style="width:100%; height:200px; object-fit:cover; object-position:center;">
                 <?php else: ?>
                     👓
                 <?php endif; ?>

@@ -1,5 +1,5 @@
 <?php
-sesion_start();
+session_start();
 require_once 'config/database.php';
 $db = (new Database())->getConexion();
 

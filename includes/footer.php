@@ -1,5 +1,5 @@
 <footer>
-    <p>&copy; 2025 <?= SITE_NAME ?>. Todos los derechos reservados.</p>
+    <p>&copy; 2026 <?= SITE_NAME ?>. Todos los derechos reservados.</p>
 </footer>
 
 </body>
